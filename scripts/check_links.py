@@ -15,7 +15,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://flaviolovatti.github.io/'
-REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning')
+REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning')
 
 
 def links():
@@ -35,7 +35,7 @@ def sibling(repo):
 def check_local(url):
     m = re.match(re.escape(SITE) + r'([\w-]+)/(.*)$', url)
     if not m or m.group(1) not in REPOS:
-        return 'fora dos três cadernos'
+        return 'fora dos cadernos'
     root = sibling(m.group(1))
     if not root:
         return 'caderno %s não clonado ao lado' % m.group(1)
