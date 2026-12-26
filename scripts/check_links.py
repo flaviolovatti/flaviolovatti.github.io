@@ -15,7 +15,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://flaviolovatti.github.io/'
-REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning')
+REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning', 'security-learning')
 
 
 def links():

@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trilha dos cadernos</title>
-<meta name="description" content="Design patterns, design de API, arquitetura de software e system design em Java: por onde começar e como os quatro cadernos se ligam.">
+<meta name="description" content="Design patterns, design de API, arquitetura de software, system design e segurança em Java: por onde começar e como os cinco cadernos se ligam.">
 <style>
 :root {
   --bg: #F2F4F7; --surface: #FFFFFF; --fg: #18202B; --muted: #5A6678; --line: #D5DCE5;
   --accent: #4B5D73; --accent-soft: #E3E9F0;
-  --dp: #7A4FB5; --dp-soft: #EEE6F8; --sa: #4B5D73; --sa-soft: #E3E9F0; --sd: #1F7A6E; --sd-soft: #DCF0EC; --api: #B4561F; --api-soft: #FBE9DD;
+  --dp: #7A4FB5; --dp-soft: #EEE6F8; --sa: #4B5D73; --sa-soft: #E3E9F0; --sd: #1F7A6E; --sd-soft: #DCF0EC; --api: #B4561F; --api-soft: #FBE9DD; --sec: #A3365B; --sec-soft: #F7E4EB;
   --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -17,14 +17,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0F1318; --surface: #171D24; --fg: #E3E8EE; --muted: #9BA7B5; --line: #2B3440;
     --accent: #9DB0C6; --accent-soft: #1F2A36;
-    --dp: #C3A3EE; --dp-soft: #2A1F3A; --sa: #9DB0C6; --sa-soft: #1F2A36; --sd: #6DD3C2; --sd-soft: #123029; --api: #F0A36B; --api-soft: #3A2414;
+    --dp: #C3A3EE; --dp-soft: #2A1F3A; --sa: #9DB0C6; --sa-soft: #1F2A36; --sd: #6DD3C2; --sd-soft: #123029; --api: #F0A36B; --api-soft: #3A2414; --sec: #F08BAE; --sec-soft: #3A1A26;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0F1318; --surface: #171D24; --fg: #E3E8EE; --muted: #9BA7B5; --line: #2B3440;
   --accent: #9DB0C6; --accent-soft: #1F2A36;
-  --dp: #C3A3EE; --dp-soft: #2A1F3A; --sa: #9DB0C6; --sa-soft: #1F2A36; --sd: #6DD3C2; --sd-soft: #123029; --api: #F0A36B; --api-soft: #3A2414;
+  --dp: #C3A3EE; --dp-soft: #2A1F3A; --sa: #9DB0C6; --sa-soft: #1F2A36; --sd: #6DD3C2; --sd-soft: #123029; --api: #F0A36B; --api-soft: #3A2414; --sec: #F08BAE; --sec-soft: #3A1A26;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -45,14 +45,15 @@ a { color: var(--accent); }
 .lede { font-size: 1.1rem; color: var(--muted); }
 .hint { color: var(--muted); font-size: 0.92rem; }
 
-.books { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.books { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+@media (max-width: 600px) { .books { grid-template-columns: 1fr; } }
 .book { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line);
         border-top: 4px solid var(--c); border-radius: 12px; text-decoration: none; color: var(--fg); }
 .book:hover { border-color: var(--c); }
 .book .tag { font: 600 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c); }
 .book .n { font: 600 0.8rem var(--font-mono); color: var(--muted); }
 .book p { color: var(--muted); font-size: 0.92rem; }
-.dp { --c: var(--dp); --cs: var(--dp-soft); } .sa { --c: var(--sa); --cs: var(--sa-soft); } .sd { --c: var(--sd); --cs: var(--sd-soft); } .api { --c: var(--api); --cs: var(--api-soft); }
+.dp { --c: var(--dp); --cs: var(--dp-soft); } .sa { --c: var(--sa); --cs: var(--sa-soft); } .sd { --c: var(--sd); --cs: var(--sd-soft); } .api { --c: var(--api); --cs: var(--api-soft); } .sec { --c: var(--sec); --cs: var(--sec-soft); }
 
 ol.trail { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
 ol.trail > li { position: relative; padding: 0 0 28px 44px; }
@@ -77,7 +78,7 @@ ol.trail > li:last-child::after { display: none; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font: 600 0.7rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-th.dp { color: var(--dp); } th.sa { color: var(--sa); } th.sd { color: var(--sd); } th.api { color: var(--api); }
+th.dp { color: var(--dp); } th.sa { color: var(--sa); } th.sd { color: var(--sd); } th.api { color: var(--api); } th.sec { color: var(--sec); }
 tr:last-child td { border-bottom: none; }
 td:first-child { font-weight: 600; min-width: 150px; }
 td a { display: block; }
@@ -89,7 +90,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
 <main>
 
 <header style="display:flex;flex-direction:column;gap:14px">
-  <span class="eyebrow">Quatro cadernos · 192 exemplos em Java</span>
+  <span class="eyebrow">Cinco cadernos · 198 exemplos em Java</span>
   <h1>Trilha dos cadernos</h1>
   <p class="lede">Cada exemplo tem o código sem a técnica, o código com ela, uma demo executável e uma página com simulador, limites e perguntas de entrevista. Os cadernos tratam o mesmo assunto em altitudes diferentes, e esta página diz por onde começar e onde um continua o outro.</p>
 </header>
@@ -102,6 +103,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
     <a class="book api" href="https://flaviolovatti.github.io/api-design-learning/"><span class="tag">api-design-learning</span><h3>Design de API</h3><span class="n">4 exemplos</span><p>O contrato visto de fora: recursos REST, gRPC e Protobuf, GraphQL, erros padronizados e o ciclo de vida de uma versão.</p></a>
     <a class="book sa" href="https://flaviolovatti.github.io/software-architecture-learning/"><span class="tag">software-architecture-learning</span><h3>Arquitetura de software e qualidade</h3><span class="n">31 exemplos</span><p>As decisões e a estrutura de um sistema e dos times que o mantêm, as técnicas de teste e a conectividade bancária como caso aplicado.</p></a>
     <a class="book sd" href="https://flaviolovatti.github.io/system-design-learning/"><span class="tag">system-design-learning</span><h3>System design</h3><span class="n">100 exemplos</span><p>Entre máquinas e em escala: tráfego, resiliência, mensageria, armazenamento, partição e 23 estudos de caso.</p></a>
+    <a class="book sec" href="https://flaviolovatti.github.io/security-learning/"><span class="tag">security-learning</span><h3>Segurança</h3><span class="n">6 exemplos</span><p>O que pode dar errado de propósito: OAuth e PKCE, tokens, mTLS, envelope encryption, OWASP API Top 10 e cadeia de suprimentos.</p></a>
   </div>
 </section>
 
@@ -186,7 +188,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
 
 <section aria-labelledby="side-h">
   <span class="eyebrow">Em paralelo</span>
-  <h2 id="side-h">Duas trilhas que acompanham a principal</h2>
+  <h2 id="side-h">Três trilhas que acompanham a principal</h2>
   <div class="side">
     <div class="card sa">
       <h3>Qualidade e testes</h3>
@@ -213,83 +215,131 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <li><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/17-cells.html"><b>17</b>Células</a></li>
       </ul>
     </div>
+      <div class="card sec">
+      <h3>Segurança</h3>
+      <p>Também dá para seguir a qualquer altura: cada exemplo pergunta o que um atacante faria com o que você acabou de construir, da credencial do usuário ao artefato que vai para produção.</p>
+      <ul class="picks">
+        <li><a href="https://flaviolovatti.github.io/security-learning/identidade/01-oauth-pkce.html"><b>01</b>OAuth 2.1 com PKCE</a></li>
+        <li><a href="https://flaviolovatti.github.io/security-learning/identidade/02-oidc-tokens.html"><b>02</b>OIDC e tokens</a></li>
+        <li><a href="https://flaviolovatti.github.io/security-learning/workload/03-mtls-zero-trust.html"><b>03</b>mTLS e zero trust</a></li>
+        <li><a href="https://flaviolovatti.github.io/security-learning/chaves/04-envelope-encryption.html"><b>04</b>Envelope encryption</a></li>
+        <li><a href="https://flaviolovatti.github.io/security-learning/ameacas/05-stride-owasp-api.html"><b>05</b>STRIDE e OWASP API</a></li>
+        <li><a href="https://flaviolovatti.github.io/security-learning/cadeia/06-supply-chain.html"><b>06</b>Cadeia de suprimentos</a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section aria-labelledby="alt-h">
   <span class="eyebrow">Pontes</span>
   <h2 id="alt-h">O mesmo tema em várias altitudes</h2>
-  <p>Estes temas têm página em mais de um caderno. Cada uma trata uma pergunta diferente: como escrever, como expor no contrato, quando e onde usar, e o que muda com rede e escala.</p>
+  <p>Estes temas têm página em mais de um caderno. Cada uma trata uma pergunta diferente: como escrever, como expor no contrato, quando e onde usar, o que muda com rede e escala, e o que um atacante faria com isso.</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Tema</th><th class="dp">No código</th><th class="api">No contrato</th><th class="sa">Na decisão</th><th class="sd">Em escala</th></tr></thead>
+    <thead><tr><th>Tema</th><th class="dp">No código</th><th class="api">No contrato</th><th class="sa">Na decisão</th><th class="sd">Em escala</th><th class="sec">Na defesa</th></tr></thead>
     <tbody>
       <tr><td>Repetir sem duplicar</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/api/51-retry-backoff.html">51 · Retry com backoff, jitter e idempotência</a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/12-idempotency.html">12 · Idempotência e resultado desconhecido</a></td>
-        <td><a href="https://flaviolovatti.github.io/system-design-learning/resilience/08-retry-backoff.html">08 · Retry com backoff</a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/resilience/08-retry-backoff.html">08 · Retry com backoff</a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>O fato que não se perde</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/42-outbox.html">42 · Transactional Outbox</a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/13-webhooks.html">13 · Webhooks confiáveis</a></td>
-        <td><a href="https://flaviolovatti.github.io/system-design-learning/messaging/14-exactly-once.html">14 · Exactly-once em mensageria</a><a href="https://flaviolovatti.github.io/system-design-learning/dataprocessing/38-change-data-capture.html">38 · Change data capture</a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/messaging/14-exactly-once.html">14 · Exactly-once em mensageria</a><a href="https://flaviolovatti.github.io/system-design-learning/dataprocessing/38-change-data-capture.html">38 · Change data capture</a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>A unidade de consistência</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/48-aggregate.html">48 · Aggregate</a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/software-architecture-learning/architecture/02-aggregate.html">02 · Fronteira do agregado</a></td>
-        <td><a href="https://flaviolovatti.github.io/system-design-learning/messaging/16-cqrs-event-sourcing.html">16 · CQRS e event sourcing</a><a href="https://flaviolovatti.github.io/system-design-learning/casestudies/42-ticket-booking.html">42 · Reserva de ingressos</a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/messaging/16-cqrs-event-sourcing.html">16 · CQRS e event sourcing</a><a href="https://flaviolovatti.github.io/system-design-learning/casestudies/42-ticket-booking.html">42 · Reserva de ingressos</a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Desfazer o que já aconteceu</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/behavioral/04-command.html">04 · Command</a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/software-architecture-learning/architecture/20-event-driven.html">20 · Coreografia e orquestração</a></td>
-        <td><a href="https://flaviolovatti.github.io/system-design-learning/messaging/15-saga.html">15 · Saga</a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/messaging/15-saga.html">15 · Saga</a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Estados que só andam para frente</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/behavioral/05-state.html">05 · State</a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/11-state-machine.html">11 · Máquina de estados e ACL de status</a></td>
-        <td><a href="https://flaviolovatti.github.io/system-design-learning/messaging/82-durable-execution.html">82 · Execução durável</a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/messaging/82-durable-execution.html">82 · Execução durável</a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Traduzir na fronteira</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/43-anti-corruption-layer.html">43 · Anti-Corruption Layer</a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/software-architecture-learning/architecture/03-bounded-contexts.html">03 · Contextos e ACL</a><a href="https://flaviolovatti.github.io/software-architecture-learning/architecture/05-strangler-fig.html">05 · Strangler Fig</a></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>Dependências para dentro</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/26-ports-and-adapters.html">26 · Ports &amp; Adapters</a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/software-architecture-learning/architecture/01-clean-architecture.html">01 · Clean Architecture</a></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>Fila que não estoura</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/concurrency/44-producer-consumer.html">44 · Producer-Consumer</a></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/system-design-learning/resilience/32-backpressure-load-shedding.html">32 · Backpressure e load shedding</a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/resilience/32-backpressure-load-shedding.html">32 · Backpressure e load shedding</a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Escrever sem apagar a do outro</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/49-optimistic-offline-lock.html">49 · Optimistic Offline Lock</a></td>
         <td><a href="https://flaviolovatti.github.io/api-design-learning/rest/01-recursos-rest.html">01 · ETag, If-Match, 412 e 428</a></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/system-design-learning/storage/21-mvcc-isolation.html">21 · MVCC e isolamento</a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/storage/21-mvcc-isolation.html">21 · MVCC e isolamento</a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Percorrer o que não cabe numa resposta</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/behavioral/20-iterator.html">20 · Iterator</a></td>
         <td><a href="https://flaviolovatti.github.io/api-design-learning/rest/01-recursos-rest.html">01 · Cursor × offset</a></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/system-design-learning/casestudies/33-news-feed.html">33 · News feed</a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/casestudies/33-news-feed.html">33 · News feed</a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Mudar o formato sem quebrar quem lê</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/api/50-tolerant-reader.html">50 · Tolerant Reader</a></td>
         <td><a href="https://flaviolovatti.github.io/api-design-learning/evolucao/04-versionamento.html">04 · Versionamento e ciclo de vida</a></td>
         <td><a href="https://flaviolovatti.github.io/software-architecture-learning/testing/10-contract-testing.html">10 · Contract testing</a></td>
-        <td><a href="https://flaviolovatti.github.io/system-design-learning/messaging/81-schema-registry.html">81 · Schema registry</a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/messaging/81-schema-registry.html">81 · Schema registry</a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Uma tela, vários serviços</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/31-dto.html">31 · DTO</a></td>
         <td><a href="https://flaviolovatti.github.io/api-design-learning/graphql/03-graphql.html">03 · GraphQL</a></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/system-design-learning/traffic/93-api-gateway.html">93 · API gateway e BFF</a></td></tr>
-    </tbody>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/traffic/93-api-gateway.html">93 · API gateway e BFF</a></td>
+        <td><span class="none">—</span></td></tr>
+          <tr><td>Provar quem chama</td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/16-consent.html">16 · Gestão de consentimento</a></td>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/traffic/67-session-vs-jwt.html">67 · Sessão × JWT</a></td>
+        <td><a href="https://flaviolovatti.github.io/security-learning/identidade/01-oauth-pkce.html">01 · OAuth 2.1 com PKCE</a><a href="https://flaviolovatti.github.io/security-learning/identidade/02-oidc-tokens.html">02 · OIDC e tokens</a></td></tr>
+      <tr><td>Pode mexer neste objeto?</td>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/api-design-learning/rest/01-recursos-rest.html">01 · Recursos REST</a></td>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/traffic/94-authorization-zanzibar.html">94 · RBAC, ABAC e ReBAC</a></td>
+        <td><a href="https://flaviolovatti.github.io/security-learning/ameacas/05-stride-owasp-api.html">05 · STRIDE e OWASP API Top 10</a></td></tr>
+      <tr><td>Trocar a chave sem parar</td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/13-webhooks.html">13 · Webhooks confiáveis</a></td>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/traffic/67-session-vs-jwt.html">67 · Rotação da chave de assinatura</a></td>
+        <td><a href="https://flaviolovatti.github.io/security-learning/chaves/04-envelope-encryption.html">04 · Envelope encryption</a></td></tr>
+      <tr><td>Confiar em quem está na rede</td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/traffic/93-api-gateway.html">93 · Gateway e service mesh</a></td>
+        <td><a href="https://flaviolovatti.github.io/security-learning/workload/03-mtls-zero-trust.html">03 · mTLS e zero trust</a></td></tr>
+</tbody>
   </table></div>
   <p class="hint">No celular, a tabela rola para o lado dentro do quadro.</p>
 </section>
 
 <footer>
-  <p>Cada caderno é um repositório no GitHub, com o código, as demos e um checador que confere páginas, saídas e os links entre os quatro.</p>
+  <p>Cada caderno é um repositório no GitHub, com o código, as demos e um checador que confere páginas, saídas e os links entre os cinco.</p>
 </footer>
 
 </main>
