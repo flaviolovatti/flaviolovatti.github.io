@@ -1,6 +1,6 @@
 # Trilha dos cadernos
 
-Página de entrada dos cinco cadernos de estudo em Java, publicada em https://flaviolovatti.github.io/.
+Página de entrada dos seis cadernos de estudo em Java, publicada em https://flaviolovatti.github.io/.
 
 | Caderno | O que trata | Exemplos |
 |---|---|---|
@@ -9,8 +9,9 @@ Página de entrada dos cinco cadernos de estudo em Java, publicada em https://fl
 | [software-architecture-learning](https://github.com/flaviolovatti/software-architecture-learning) | Decisões e estrutura de um sistema e dos times: estilos, DDD, migração, testes, registros de decisão e conectividade bancária | 31 |
 | [system-design-learning](https://github.com/flaviolovatti/system-design-learning) | O que acontece entre várias máquinas e em escala: dados, consistência, tráfego, observabilidade e 23 estudos de caso | 100 |
 | [security-learning](https://github.com/flaviolovatti/security-learning) | O que pode dar errado de propósito: identidade e tokens, identidade de workload, chaves e segredos, ameaças e cadeia de suprimentos | 6 |
+| [modern-java-learning](https://github.com/flaviolovatti/modern-java-learning) | O que a JVM faz por baixo do código: threads, medição, coleta de lixo, startup e acesso nativo, no JDK 25 | 6 |
 
-O `index.html` é curado à mão: a trilha em cinco altitudes, as três trilhas paralelas (testes, conectividade bancária e segurança) e os temas que têm página em mais de um caderno. A lista completa de cada caderno fica no índice dele, e cada lista de atalhos que não traz tudo termina num link "… no índice".
+O `index.html` é curado à mão: a trilha em cinco altitudes, as quatro trilhas paralelas (testes, conectividade bancária, segurança e JVM) e os temas que têm página em mais de um caderno. A lista completa de cada caderno fica no índice dele, e cada lista de atalhos que não traz tudo termina num link "… no índice".
 
 Nos atalhos, o rótulo é um nome curto. Na tabela de pontes, é "NN · título do Launcher". Quando a mesma página aparece em mais de uma linha, o aspecto que justifica a linha vai embaixo, em `<span class="facet">`.
 

@@ -23,7 +23,8 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://flaviolovatti.github.io/'
-REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning', 'security-learning')
+REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning', 'security-learning',
+         'modern-java-learning')
 ENTRY = re.compile(r'new Example\(\s*"([^"]+)",\s*"([^"]+)",\s*"((?:[^"\\]|\\.)*)",\s*"([^"]+)"')
 
 
@@ -94,7 +95,7 @@ def check_titles_and_counts():
 
 def sibling(repo):
     home = os.path.expanduser('~')
-    for base in (os.path.dirname(ROOT), home):
+    for base in (os.path.dirname(ROOT), home, os.path.join(home, 'Downloads')):
         for cand in (os.path.join(base, repo), os.path.join(base, repo, repo)):
             if os.path.isfile(os.path.join(cand, 'docs', 'index.html')):
                 return cand
