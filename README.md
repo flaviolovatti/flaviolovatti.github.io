@@ -4,13 +4,15 @@ Página de entrada dos cinco cadernos de estudo em Java, publicada em https://fl
 
 | Caderno | O que trata | Exemplos |
 |---|---|---|
-| [design-pattern-learning](https://github.com/flaviolovatti/design-pattern-learning) | Dentro de um processo: GoF, SOLID, idiomas, patterns de arquitetura e de concorrência | 57 |
-| [api-design-learning](https://github.com/flaviolovatti/api-design-learning) | O contrato visto de fora: REST, gRPC e Protobuf, GraphQL, erros e versionamento | 4 |
-| [software-architecture-learning](https://github.com/flaviolovatti/software-architecture-learning) | As decisões e a estrutura de um sistema e dos times, testes e conectividade bancária | 31 |
-| [system-design-learning](https://github.com/flaviolovatti/system-design-learning) | Entre máquinas e em escala, com 23 estudos de caso | 100 |
-| [security-learning](https://github.com/flaviolovatti/security-learning) | O que pode dar errado de propósito: OAuth e PKCE, tokens, mTLS, chaves, OWASP API Top 10 e cadeia de suprimentos | 6 |
+| [design-pattern-learning](https://github.com/flaviolovatti/design-pattern-learning) | Padrões dentro de um processo: GoF, padrões de aplicação do Fowler, princípios, idiomas, concorrência local, cliente de API e UI | 57 |
+| [api-design-learning](https://github.com/flaviolovatti/api-design-learning) | O contrato de uma API visto de fora: recursos, formatos, semântica HTTP, gRPC e GraphQL, erros e evolução | 4 |
+| [software-architecture-learning](https://github.com/flaviolovatti/software-architecture-learning) | Decisões e estrutura de um sistema e dos times: estilos, DDD, migração, testes, registros de decisão e conectividade bancária | 31 |
+| [system-design-learning](https://github.com/flaviolovatti/system-design-learning) | O que acontece entre várias máquinas e em escala: dados, consistência, tráfego, observabilidade e 23 estudos de caso | 100 |
+| [security-learning](https://github.com/flaviolovatti/security-learning) | O que pode dar errado de propósito: identidade e tokens, identidade de workload, chaves e segredos, ameaças e cadeia de suprimentos | 6 |
 
-O `index.html` é curado à mão: a trilha em cinco altitudes, as três trilhas paralelas (testes, conectividade bancária e segurança) e os temas que têm página em mais de um caderno. A lista completa de cada caderno fica no índice dele.
+O `index.html` é curado à mão: a trilha em cinco altitudes, as três trilhas paralelas (testes, conectividade bancária e segurança) e os temas que têm página em mais de um caderno. A lista completa de cada caderno fica no índice dele, e cada lista de atalhos que não traz tudo termina num link "… no índice".
+
+Nos atalhos, o rótulo é um nome curto. Na tabela de pontes, é "NN · título do Launcher". Quando a mesma página aparece em mais de uma linha, o aspecto que justifica a linha vai embaixo, em `<span class="facet">`.
 
 ## Conferindo os links
 
@@ -19,4 +21,6 @@ python3 scripts/check_links.py           # pede cada endereço pela rede, como o
 python3 scripts/check_links.py --local   # procura cada página nos cadernos clonados ao lado
 ```
 
-O CI roda a cada push e toda segunda-feira, porque um caderno pode renomear uma página sem mexer aqui.
+Nos dois modos, o número de cada atalho e de cada ponte tem de ser o do arquivo de destino (`NN-nome.html`). O `--local` também lê o `Launcher` de cada caderno e confere o título de cada ponte, a contagem de cada cartão e o total do cabeçalho.
+
+O CI roda o modo pela rede a cada push e toda segunda-feira, porque um caderno pode renomear uma página sem mexer aqui. Os títulos e as contagens só são conferidos no `--local`, que precisa dos cadernos clonados ao lado.
