@@ -6,7 +6,7 @@
 
 Nos dois modos, o número de cada atalho (<b>NN</b>) e de cada ponte ("NN · ...")
 tem de ser o do arquivo de destino (NN-nome.html). Com --local, também confere,
-contra o Launcher de cada caderno, o título de cada ponte ("NN · título do Launcher",
+contra o Launcher de cada caderno (ou o examples.tsv, no polyglot-learning), o título de cada ponte ("NN · título do Launcher",
 com o aspecto opcional em <span class="facet">), a contagem de cada cartão e o
 total do cabeçalho.
 
@@ -24,7 +24,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://flaviolovatti.github.io/'
 REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning', 'security-learning',
-         'modern-java-learning')
+         'modern-java-learning', 'polyglot-learning')
 ENTRY = re.compile(r'new Example\(\s*"([^"]+)",\s*"([^"]+)",\s*"((?:[^"\\]|\\.)*)",\s*"([^"]+)"')
 
 
@@ -61,8 +61,14 @@ def check_numbers():
 
 
 def launcher(repo):
-    """{caminho da página: (número, título)} lido do Launcher do caderno clonado ao lado."""
+    """{caminho da página: (número, título)} lido do Launcher do caderno clonado ao lado.
+
+    O polyglot-learning não tem Launcher: a lista dele é o examples.tsv (numero, id, titulo, pagina, comando)."""
     root = sibling(repo)
+    tsv = os.path.join(root, 'examples.tsv') if root else ''
+    if tsv and os.path.isfile(tsv):
+        rows = [l.split('\t') for l in open(tsv, encoding='utf-8').read().splitlines()[1:] if l.strip()]
+        return {r[3][len('docs/'):]: (r[0], r[2]) for r in rows if len(r) >= 4 and r[3].startswith('docs/')}
     found = glob.glob(os.path.join(root, 'src', 'main', 'java', '**', 'Launcher.java'), recursive=True) if root else []
     if not found:
         return None
@@ -84,12 +90,12 @@ def check_titles_and_counts():
     t = page()
     for repo, n in re.findall(r'href="%s([\w-]+)/"><span class="tag">.*?<span class="n">(\d+) exemplos</span>' % re.escape(SITE), t):
         if examples.get(repo) is not None and int(n) != len(examples[repo]):
-            bad.append((repo, 'cartão diz %s exemplos, o Launcher tem %d' % (n, len(examples[repo]))))
-    total = re.search(r'· (\d+) exemplos em Java', t)
+            bad.append((repo, 'cartão diz %s exemplos, o caderno tem %d' % (n, len(examples[repo]))))
+    total = re.search(r'cadernos · (\d+) exemplos', t)
     if total and all(v is not None for v in examples.values()):
         real = sum(len(v) for v in examples.values())
         if int(total.group(1)) != real:
-            bad.append(('cabeçalho', 'diz %s exemplos, os Launchers somam %d' % (total.group(1), real)))
+            bad.append(('cabeçalho', 'diz %s exemplos, os cadernos somam %d' % (total.group(1), real)))
     return bad
 
 
