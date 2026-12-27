@@ -6,12 +6,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<meta name="description" content="Design patterns, design de API, arquitetura de software, system design, segurança, Java moderno, os mesmos problemas em Go, Rust, Kotlin, TypeScript e Python, e engenharia de IA: por onde começar e como os oito cadernos se ligam.">
+<meta name="description" content="Design patterns, design de API, arquitetura de software, system design, segurança, Java moderno, os mesmos problemas em Go, Rust, Kotlin, TypeScript e Python, engenharia de IA e incidentes públicos lidos como post-mortem: por onde começar e como os nove cadernos se ligam.">
 <style>
 :root {
   --bg: #F2F4F7; --surface: #FFFFFF; --fg: #18202B; --muted: #5A6678; --line: #D5DCE5;
   --accent: #4B5D73; --accent-soft: #E3E9F0;
-  --dp: #7A4FB5; --dp-soft: #EEE6F8; --sa: #4B5D73; --sa-soft: #E3E9F0; --sd: #1F7A6E; --sd-soft: #DCF0EC; --api: #B4561F; --api-soft: #FBE9DD; --sec: #A3365B; --sec-soft: #F7E4EB; --mj: #2E62A8; --mj-soft: #E2EAF6; --pg: #5E7A1F; --pg-soft: #EDF2DF; --ai: #8A5A00; --ai-soft: #F6EBD5;
+  --dp: #7A4FB5; --dp-soft: #EEE6F8; --sa: #4B5D73; --sa-soft: #E3E9F0; --sd: #1F7A6E; --sd-soft: #DCF0EC; --api: #B4561F; --api-soft: #FBE9DD; --sec: #A3365B; --sec-soft: #F7E4EB; --mj: #2E62A8; --mj-soft: #E2EAF6; --pg: #5E7A1F; --pg-soft: #EDF2DF; --ai: #8A5A00; --ai-soft: #F6EBD5; --pm: #9A2E2E; --pm-soft: #F8E2E0;
   --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -20,14 +20,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0F1318; --surface: #171D24; --fg: #E3E8EE; --muted: #9BA7B5; --line: #2B3440;
     --accent: #9DB0C6; --accent-soft: #1F2A36;
-    --dp: #C3A3EE; --dp-soft: #2A1F3A; --sa: #9DB0C6; --sa-soft: #1F2A36; --sd: #6DD3C2; --sd-soft: #123029; --api: #F0A36B; --api-soft: #3A2414; --sec: #F08BAE; --sec-soft: #3A1A26; --mj: #8DB4EE; --mj-soft: #1A2740; --pg: #B5D36B; --pg-soft: #232B12; --ai: #E0B04A; --ai-soft: #3A2C0E;
+    --dp: #C3A3EE; --dp-soft: #2A1F3A; --sa: #9DB0C6; --sa-soft: #1F2A36; --sd: #6DD3C2; --sd-soft: #123029; --api: #F0A36B; --api-soft: #3A2414; --sec: #F08BAE; --sec-soft: #3A1A26; --mj: #8DB4EE; --mj-soft: #1A2740; --pg: #B5D36B; --pg-soft: #232B12; --ai: #E0B04A; --ai-soft: #3A2C0E; --pm: #F29A8E; --pm-soft: #3A1816;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0F1318; --surface: #171D24; --fg: #E3E8EE; --muted: #9BA7B5; --line: #2B3440;
   --accent: #9DB0C6; --accent-soft: #1F2A36;
-  --dp: #C3A3EE; --dp-soft: #2A1F3A; --sa: #9DB0C6; --sa-soft: #1F2A36; --sd: #6DD3C2; --sd-soft: #123029; --api: #F0A36B; --api-soft: #3A2414; --sec: #F08BAE; --sec-soft: #3A1A26; --mj: #8DB4EE; --mj-soft: #1A2740; --pg: #B5D36B; --pg-soft: #232B12; --ai: #E0B04A; --ai-soft: #3A2C0E;
+  --dp: #C3A3EE; --dp-soft: #2A1F3A; --sa: #9DB0C6; --sa-soft: #1F2A36; --sd: #6DD3C2; --sd-soft: #123029; --api: #F0A36B; --api-soft: #3A2414; --sec: #F08BAE; --sec-soft: #3A1A26; --mj: #8DB4EE; --mj-soft: #1A2740; --pg: #B5D36B; --pg-soft: #232B12; --ai: #E0B04A; --ai-soft: #3A2C0E; --pm: #F29A8E; --pm-soft: #3A1816;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -56,7 +56,7 @@ a { color: var(--accent); }
 .book .tag { font: 600 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c); }
 .book .n { font: 600 0.8rem var(--font-mono); color: var(--muted); }
 .book p { color: var(--muted); font-size: 0.92rem; }
-.dp { --c: var(--dp); --cs: var(--dp-soft); } .sa { --c: var(--sa); --cs: var(--sa-soft); } .sd { --c: var(--sd); --cs: var(--sd-soft); } .api { --c: var(--api); --cs: var(--api-soft); } .sec { --c: var(--sec); --cs: var(--sec-soft); } .mj { --c: var(--mj); --cs: var(--mj-soft); } .pg { --c: var(--pg); --cs: var(--pg-soft); } .ai { --c: var(--ai); --cs: var(--ai-soft); }
+.dp { --c: var(--dp); --cs: var(--dp-soft); } .sa { --c: var(--sa); --cs: var(--sa-soft); } .sd { --c: var(--sd); --cs: var(--sd-soft); } .api { --c: var(--api); --cs: var(--api-soft); } .sec { --c: var(--sec); --cs: var(--sec-soft); } .mj { --c: var(--mj); --cs: var(--mj-soft); } .pg { --c: var(--pg); --cs: var(--pg-soft); } .ai { --c: var(--ai); --cs: var(--ai-soft); } .pm { --c: var(--pm); --cs: var(--pm-soft); }
 
 ol.trail { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
 ol.trail > li { position: relative; padding: 0 0 28px 44px; }
@@ -81,7 +81,7 @@ ol.trail > li:last-child::after { display: none; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font: 600 0.7rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-th.dp { color: var(--dp); } th.sa { color: var(--sa); } th.sd { color: var(--sd); } th.api { color: var(--api); } th.sec { color: var(--sec); } th.mj { color: var(--mj); } th.pg { color: var(--pg); } th.ai { color: var(--ai); }
+th.dp { color: var(--dp); } th.sa { color: var(--sa); } th.sd { color: var(--sd); } th.api { color: var(--api); } th.sec { color: var(--sec); } th.mj { color: var(--mj); } th.pg { color: var(--pg); } th.ai { color: var(--ai); } th.pm { color: var(--pm); }
 tr:last-child td { border-bottom: none; }
 td:first-child { font-weight: 600; min-width: 150px; }
 td a { display: block; }
@@ -95,14 +95,14 @@ footer { color: var(--muted); font-size: 0.85rem; }
 <main>
 
 <header style="display:flex;flex-direction:column;gap:14px">
-  <span class="eyebrow">Oito cadernos · 217 exemplos</span>
+  <span class="eyebrow">Nove cadernos · 225 exemplos</span>
   <h1>Trilha dos cadernos</h1>
-  <p class="lede">Cada exemplo tem uma demo executável e uma página com simulador e perguntas de entrevista. Em design patterns, arquitetura, segurança e Java moderno, a maior parte dos exemplos também mostra o código antes e depois da técnica. Os cadernos tratam o mesmo assunto em altitudes diferentes, um caderno leva os mesmos problemas para Go, Rust, Kotlin, TypeScript e Python, e outro mostra o que muda quando uma peça do sistema é um modelo de linguagem. Esta página diz por onde começar e onde um continua o outro.</p>
+  <p class="lede">Cada exemplo tem uma demo executável e uma página com simulador e perguntas de entrevista. Em design patterns, arquitetura, segurança e Java moderno, a maior parte dos exemplos também mostra o código antes e depois da técnica. Os cadernos tratam o mesmo assunto em altitudes diferentes, um caderno leva os mesmos problemas para Go, Rust, Kotlin, TypeScript e Python, outro mostra o que muda quando uma peça do sistema é um modelo de linguagem, e o último lê incidentes públicos como post-mortem. Esta página diz por onde começar e onde um continua o outro.</p>
 </header>
 
 <section aria-labelledby="books-h">
   <span class="eyebrow">Os cadernos</span>
-  <h2 id="books-h">Oito cadernos, um recorte para cada</h2>
+  <h2 id="books-h">Nove cadernos, um recorte para cada</h2>
   <p class="hint">Quando um tema aparece em mais de um caderno, ele tem uma casa, onde recebe o tratamento completo. Nos outros fica uma seção curta, com link para a casa.</p>
   <div class="books">
     <a class="book dp" href="https://flaviolovatti.github.io/design-pattern-learning/"><span class="tag">design-pattern-learning</span><h3>Design patterns</h3><span class="n">57 exemplos</span><p>Padrões dentro de um processo, isto é, como organizar classes e objetos: GoF, padrões de aplicação do Fowler, princípios, idiomas, concorrência local, cliente de API e UI.</p></a>
@@ -113,6 +113,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
     <a class="book mj" href="https://flaviolovatti.github.io/modern-java-learning/"><span class="tag">modern-java-learning</span><h3>Java moderno</h3><span class="n">6 exemplos</span><p>O que a JVM faz por baixo do código: threads, medição, coleta de lixo, startup e acesso nativo, no JDK 25.</p></a>
     <a class="book pg" href="https://flaviolovatti.github.io/polyglot-learning/"><span class="tag">polyglot-learning</span><h3>Fora da JVM</h3><span class="n">5 exemplos</span><p>O que muda quando o runtime ou o sistema de tipos é outro, em Go, Rust, Kotlin, TypeScript e Python, sempre em contraste com a JVM.</p></a>
     <a class="book ai" href="https://flaviolovatti.github.io/ai-engineering-learning/"><span class="tag">ai-engineering-learning</span><h3>Com um modelo de linguagem</h3><span class="n">8 exemplos</span><p>O que muda quando uma peça do sistema é um modelo de linguagem: saída que varia, custo por token, texto que vira instrução, ferramentas e avaliação.</p></a>
+    <a class="book pm" href="https://flaviolovatti.github.io/postmortem-learning/"><span class="tag">postmortem-learning</span><h3>Num incidente</h3><span class="n">8 exemplos</span><p>Incidentes públicos lidos como post-mortem: linha do tempo, fatores contribuintes, o que a recuperação precisou e qual ação corretiva encurta cada fase.</p></a>
   </div>
 </section>
 
@@ -197,7 +198,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
 
 <section aria-labelledby="side-h">
   <span class="eyebrow">Em paralelo</span>
-  <h2 id="side-h">Seis trilhas que acompanham a principal</h2>
+  <h2 id="side-h">Sete trilhas que acompanham a principal</h2>
   <div class="side">
     <div class="card sa">
       <h3>Qualidade e testes</h3>
@@ -275,15 +276,29 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <li><a href="https://flaviolovatti.github.io/ai-engineering-learning/migration/08-migracao-assistida.html"><b>08</b>Migração assistida</a></li>
       </ul>
     </div>
+    <div class="card pm">
+      <h3>Num incidente</h3>
+      <p>Melhor depois de ver a técnica no seu caderno: cada exemplo lê um incidente público como post-mortem, marca na linha do tempo onde a técnica faltou e mede, num modelo pequeno, quanto cada ação corretiva teria encurtado.</p>
+      <ul class="picks">
+        <li><a href="https://flaviolovatti.github.io/postmortem-learning/metodo/01-como-ler.html"><b>01</b>Como ler um post-mortem</a></li>
+        <li><a href="https://flaviolovatti.github.io/postmortem-learning/mudanca/02-cloudflare-2019.html"><b>02</b>Cloudflare 2019</a></li>
+        <li><a href="https://flaviolovatti.github.io/postmortem-learning/mudanca/03-crowdstrike-2024.html"><b>03</b>CrowdStrike 2024</a></li>
+        <li><a href="https://flaviolovatti.github.io/postmortem-learning/mudanca/04-knight-2012.html"><b>04</b>Knight Capital 2012</a></li>
+        <li><a href="https://flaviolovatti.github.io/postmortem-learning/ferramenta/05-s3-2017.html"><b>05</b>S3 2017</a></li>
+        <li><a href="https://flaviolovatti.github.io/postmortem-learning/ferramenta/06-meta-2021.html"><b>06</b>Meta 2021</a></li>
+        <li><a href="https://flaviolovatti.github.io/postmortem-learning/automacao/07-github-2018.html"><b>07</b>GitHub 2018</a></li>
+        <li><a href="https://flaviolovatti.github.io/postmortem-learning/automacao/08-dynamodb-2025.html"><b>08</b>DynamoDB 2025</a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section aria-labelledby="alt-h">
   <span class="eyebrow">Pontes</span>
   <h2 id="alt-h">O mesmo tema em várias altitudes</h2>
-  <p>Estes temas têm página em mais de um caderno. Cada uma trata uma pergunta diferente: como escrever, como expor no contrato, quando e onde usar, o que muda com rede e escala, o que um atacante faria com isso, o que a JVM faz por baixo, o que muda em outro runtime e o que muda quando a peça é um modelo.</p>
+  <p>Estes temas têm página em mais de um caderno. Cada uma trata uma pergunta diferente: como escrever, como expor no contrato, quando e onde usar, o que muda com rede e escala, o que um atacante faria com isso, o que a JVM faz por baixo, o que muda em outro runtime, o que muda quando a peça é um modelo e onde ela faltou num incidente real.</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Tema</th><th class="dp">No código</th><th class="api">No contrato</th><th class="sa">Na decisão</th><th class="sd">Em escala</th><th class="sec">Na defesa</th><th class="mj">Na JVM</th><th class="pg">Em outro runtime</th><th class="ai">Com um modelo</th></tr></thead>
+    <thead><tr><th>Tema</th><th class="dp">No código</th><th class="api">No contrato</th><th class="sa">Na decisão</th><th class="sd">Em escala</th><th class="sec">Na defesa</th><th class="mj">Na JVM</th><th class="pg">Em outro runtime</th><th class="ai">Com um modelo</th><th class="pm">Num incidente</th></tr></thead>
     <tbody>
       <tr><td>Repetir sem duplicar</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/api/51-retry-backoff.html">51 · Retry com backoff, jitter e idempotência</a></td>
@@ -293,12 +308,14 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/llm/01-chamar-llm.html">01 · Chamar LLMs com robustez<span class="facet">a resposta errada no formato: reparar, não só repetir</span></a><a href="https://flaviolovatti.github.io/ai-engineering-learning/agent/04-agentes.html">04 · Agentes: orçamento, loop, compensação e idempotência<span class="facet">quem repete é o planejador; a chave nasce da intenção</span></a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/llm/01-chamar-llm.html">01 · Chamar LLMs com robustez<span class="facet">a resposta errada no formato: reparar, não só repetir</span></a><a href="https://flaviolovatti.github.io/ai-engineering-learning/agent/04-agentes.html">04 · Agentes: orçamento, loop, compensação e idempotência<span class="facet">quem repete é o planejador; a chave nasce da intenção</span></a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>O fato que não se perde</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/42-outbox.html">42 · Transactional Outbox</a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/13-webhooks.html">13 · Webhooks confiáveis: entrada e saída<span class="facet">o aviso na mesma transação do crédito</span></a></td>
         <td><a href="https://flaviolovatti.github.io/system-design-learning/messaging/14-exactly-once.html">14 · Exactly-once em mensageria</a><a href="https://flaviolovatti.github.io/system-design-learning/dataprocessing/38-change-data-capture.html">38 · Change data capture (CDC)</a></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
@@ -311,6 +328,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>Desfazer o que já aconteceu</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/behavioral/04-command.html">04 · Command</a></td>
@@ -320,7 +338,8 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/agent/04-agentes.html">04 · Agentes: orçamento, loop, compensação e idempotência<span class="facet">compensar o passo de um agente</span></a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/agent/04-agentes.html">04 · Agentes: orçamento, loop, compensação e idempotência<span class="facet">compensar o passo de um agente</span></a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Estados que só andam para frente</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/behavioral/05-state.html">05 · State</a></td>
         <td><span class="none">—</span></td>
@@ -329,11 +348,13 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>Traduzir na fronteira</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/43-anti-corruption-layer.html">43 · Anti-Corruption Layer</a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/software-architecture-learning/architecture/03-bounded-contexts.html">03 · DDD estratégico: contextos e ACL</a><a href="https://flaviolovatti.github.io/software-architecture-learning/architecture/05-strangler-fig.html">05 · Strangler Fig</a></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
@@ -347,6 +368,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>Fila que não estoura</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/concurrency/44-producer-consumer.html">44 · Producer-Consumer</a></td>
@@ -356,7 +378,8 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/polyglot-learning/compilada/01-go-goroutines.html">01 · Go: goroutines, select e vazamentos<span class="facet">canal com buffer e goroutine sem dono</span></a></td>
-        <td><span class="none">—</span></td></tr>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/postmortem-learning/automacao/08-dynamodb-2025.html">08 · DynamoDB 2025: a corrida no DNS e o colapso depois da volta<span class="facet">a fila de leases que expira antes de drenar</span></a></td></tr>
       <tr><td>Escrever sem apagar a do outro</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/49-optimistic-offline-lock.html">49 · Optimistic Offline Lock</a></td>
         <td><a href="https://flaviolovatti.github.io/api-design-learning/rest/01-recursos-rest.html">01 · Design de recursos REST<span class="facet">ETag, If-Match, 412 e 428</span></a></td>
@@ -365,12 +388,14 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
-        <td><span class="none">—</span></td></tr>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/postmortem-learning/automacao/08-dynamodb-2025.html">08 · DynamoDB 2025: a corrida no DNS e o colapso depois da volta<span class="facet">o plano velho aplicado por cima do novo</span></a></td></tr>
       <tr><td>Percorrer o que não cabe numa resposta</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/behavioral/20-iterator.html">20 · Iterator</a></td>
         <td><a href="https://flaviolovatti.github.io/api-design-learning/rest/01-recursos-rest.html">01 · Design de recursos REST<span class="facet">cursor × offset</span></a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/system-design-learning/casestudies/33-news-feed.html">33 · Feed de notícias<span class="facet">cursor e remoção</span></a></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
@@ -383,12 +408,14 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/04-typescript-node.html">04 · TypeScript e Node: event loop e tipos apagados<span class="facet">o tipo some; o parser na borda</span></a></td>
-        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/mcp/05-mcp.html">05 · MCP: escopo, validação, versão, pinning de ferramentas<span class="facet">a versão em cada pedido; a definição da ferramenta fixada</span></a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/mcp/05-mcp.html">05 · MCP: escopo, validação, versão, pinning de ferramentas<span class="facet">a versão em cada pedido; a definição da ferramenta fixada</span></a></td>
+        <td><a href="https://flaviolovatti.github.io/postmortem-learning/mudanca/03-crowdstrike-2024.html">03 · CrowdStrike 2024: um arquivo de conteúdo que trava o boot<span class="facet">21 campos no arquivo, 20 no leitor</span></a></td></tr>
       <tr><td>Uma tela, vários serviços</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/31-dto.html">31 · DTO</a></td>
         <td><a href="https://flaviolovatti.github.io/api-design-learning/graphql/03-graphql.html">03 · GraphQL: schema, N+1 e custo</a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/system-design-learning/traffic/93-api-gateway.html">93 · API gateway e BFF</a></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
@@ -401,7 +428,8 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><a href="https://flaviolovatti.github.io/security-learning/identidade/01-oauth-pkce.html">01 · OAuth 2.1 com PKCE</a><a href="https://flaviolovatti.github.io/security-learning/identidade/02-oidc-tokens.html">02 · OIDC e ciclo de vida de tokens</a></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/mcp/05-mcp.html">05 · MCP: escopo, validação, versão, pinning de ferramentas<span class="facet">o escopo vem do token; a tool fora dele nem aparece</span></a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/mcp/05-mcp.html">05 · MCP: escopo, validação, versão, pinning de ferramentas<span class="facet">o escopo vem do token; a tool fora dele nem aparece</span></a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Pode mexer neste objeto?</td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/api-design-learning/rest/01-recursos-rest.html">01 · Design de recursos REST<span class="facet">BOLA: o recurso que responde a quem não é dono</span></a></td>
@@ -410,13 +438,15 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><a href="https://flaviolovatti.github.io/security-learning/ameacas/05-stride-owasp-api.html">05 · STRIDE e OWASP API Top 10</a></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/guard/06-guardrails.html">06 · Guardrails: injeção de prompt, etiquetas de fluxo e trifecta<span class="facet">o pedido vem de um modelo que leu texto não confiável</span></a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/guard/06-guardrails.html">06 · Guardrails: injeção de prompt, etiquetas de fluxo e trifecta<span class="facet">o pedido vem de um modelo que leu texto não confiável</span></a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Trocar a chave sem parar</td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/13-webhooks.html">13 · Webhooks confiáveis: entrada e saída<span class="facet">os dois segredos durante a rotação</span></a></td>
         <td><a href="https://flaviolovatti.github.io/system-design-learning/traffic/67-session-vs-jwt.html">67 · Autenticação: sessão × JWT<span class="facet">rotação da chave de assinatura</span></a></td>
         <td><a href="https://flaviolovatti.github.io/security-learning/chaves/04-envelope-encryption.html">04 · Segredos e chaves: envelope encryption</a></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
@@ -428,6 +458,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><a href="https://flaviolovatti.github.io/security-learning/workload/03-mtls-zero-trust.html">03 · mTLS e zero trust</a></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>Tarefas em paralelo, com prazo e dono</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/concurrency/45-completable-future.html">45 · Future e CompletableFuture</a></td>
@@ -437,6 +468,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/modern-java-learning/concorrencia/02-structured-concurrency.html">02 · Structured concurrency e scoped values</a></td>
         <td><a href="https://flaviolovatti.github.io/polyglot-learning/compilada/01-go-goroutines.html">01 · Go: goroutines, select e vazamentos<span class="facet"><code>context</code> na assinatura</span></a><a href="https://flaviolovatti.github.io/polyglot-learning/compilada/03-kotlin-suspend.html">03 · Kotlin: suspend e cancelamento cooperativo<span class="facet">cancelamento cooperativo</span></a></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>Limitar o recurso de baixo</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/concurrency/44-producer-consumer.html">44 · Producer-Consumer<span class="facet">virtual threads com Semaphore</span></a></td>
@@ -446,6 +478,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/modern-java-learning/concorrencia/01-virtual-threads.html">01 · Virtual threads a fundo</a></td>
         <td><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/04-typescript-node.html">04 · TypeScript e Node: event loop e tipos apagados<span class="facet">um laço síncrono segura o loop inteiro</span></a></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>A cauda que vem da pausa</td>
         <td><span class="none">—</span></td>
@@ -454,6 +487,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><a href="https://flaviolovatti.github.io/system-design-learning/traffic/53-tail-latency.html">53 · Latência de cauda em escala<span class="facet">pausas de GC</span></a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/modern-java-learning/runtime/04-g1-vs-zgc.html">04 · Coleta de lixo moderna: G1 vs ZGC</a></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>Medir antes de mudar</td>
@@ -464,7 +498,8 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/modern-java-learning/medicao/03-medir-antes-de-otimizar.html">03 · Medir antes de otimizar</a></td>
         <td><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/05-python-gil.html">05 · Python: GIL, processos e tipagem gradual<span class="facet">threads × processos: a relação, não o número</span></a></td>
-        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/evaluation/03-avaliacao.html">03 · Avaliação de sistemas não determinísticos<span class="facet">a resposta varia: intervalo de confiança e gate</span></a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/evaluation/03-avaliacao.html">03 · Avaliação de sistemas não determinísticos<span class="facet">a resposta varia: intervalo de confiança e gate</span></a></td>
+        <td><a href="https://flaviolovatti.github.io/postmortem-learning/mudanca/02-cloudflare-2019.html">02 · Cloudflare 2019: uma regex no WAF, publicada para todos<span class="facet">perfilar cada regra antes de publicar</span></a></td></tr>
       <tr><td>Compartilhar sem corromper</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/concurrency/46-immutability.html">46 · Imutabilidade, confinamento e locks</a></td>
         <td><span class="none">—</span></td>
@@ -473,6 +508,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/polyglot-learning/compilada/02-rust-ownership.html">02 · Rust: ownership e Send/Sync<span class="facet">o compilador recusa a corrida</span></a><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/05-python-gil.html">05 · Python: GIL, processos e tipagem gradual<span class="facet">o GIL não torna operações compostas atômicas</span></a></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>O tipo que só existe na compilação</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/idioms/55-algebraic-data-types.html">55 · Tipos algébricos (sealed, records e switch)</a></td>
@@ -482,6 +518,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/04-typescript-node.html">04 · TypeScript e Node: event loop e tipos apagados<span class="facet">união discriminada sem tipo em runtime</span></a><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/05-python-gil.html">05 · Python: GIL, processos e tipagem gradual<span class="facet">o <code>Any</code> que se espalha</span></a></td>
+        <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>Achar o trecho certo</td>
         <td><span class="none">—</span></td>
@@ -491,7 +528,8 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/rag/02-rag.html">02 · RAG: medir a recuperação e conferir a citação<span class="facet">recall por método e citação conferida</span></a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/rag/02-rag.html">02 · RAG: medir a recuperação e conferir a citação<span class="facet">recall por método e citação conferida</span></a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Não calcular duas vezes</td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
@@ -500,7 +538,8 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/cost/07-custo-latencia.html">07 · Custo e latência: cache semântico, roteamento e orçamento<span class="facet">cache semântico e o falso positivo</span></a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/cost/07-custo-latencia.html">07 · Custo e latência: cache semântico, roteamento e orçamento<span class="facet">cache semântico e o falso positivo</span></a></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Trocar o motor sem mudar o resultado</td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
@@ -509,14 +548,35 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/migration/08-migracao-assistida.html">08 · Migração assistida: quem escreve o oráculo<span class="facet">o rascunho do modelo e o teste que passa em si mesmo</span></a></td></tr>
+        <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/migration/08-migracao-assistida.html">08 · Migração assistida: quem escreve o oráculo<span class="facet">o rascunho do modelo e o teste que passa em si mesmo</span></a></td>
+        <td><span class="none">—</span></td></tr>
+      <tr><td>Entregar aos poucos</td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/resilience/57-progressive-delivery.html">57 · Canary, feature flags e deploy progressivo</a></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/postmortem-learning/mudanca/02-cloudflare-2019.html">02 · Cloudflare 2019: uma regex no WAF, publicada para todos<span class="facet">a regra do WAF publicada para todos em segundos</span></a><a href="https://flaviolovatti.github.io/postmortem-learning/mudanca/03-crowdstrike-2024.html">03 · CrowdStrike 2024: um arquivo de conteúdo que trava o boot<span class="facet">o conteúdo que não passava pelos anéis</span></a></td></tr>
+      <tr><td>Promover outra réplica</td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/partitioning/27-leader-follower-replication.html">27 · Replicação líder-seguidor</a></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/postmortem-learning/automacao/07-github-2018.html">07 · GitHub 2018: 43 segundos de partição, 24 horas de recuperação<span class="facet">a promoção entre regiões e as escritas que ficaram no leste</span></a></td></tr>
     </tbody>
   </table></div>
   <p class="hint">No celular, a tabela rola para o lado dentro do quadro.</p>
 </section>
 
 <footer>
-  <p>Cada caderno é um repositório no GitHub, com o código, as demos e um checador que confere páginas, saídas e os links entre os oito.</p>
+  <p>Cada caderno é um repositório no GitHub, com o código, as demos e um checador que confere páginas, saídas e os links entre os nove.</p>
 </footer>
 
 </main>
