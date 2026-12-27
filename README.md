@@ -5,7 +5,7 @@ Página de entrada dos nove cadernos de estudo, oito em Java e um em outras ling
 | Caderno | O que trata | Exemplos |
 |---|---|---|
 | [design-pattern-learning](https://github.com/flaviolovatti/design-pattern-learning) | Padrões dentro de um processo: GoF, padrões de aplicação do Fowler, princípios, idiomas, concorrência local, cliente de API e UI | 57 |
-| [api-design-learning](https://github.com/flaviolovatti/api-design-learning) | O contrato de uma API visto de fora: recursos, formatos, semântica HTTP, gRPC e GraphQL, erros e evolução | 4 |
+| [api-design-learning](https://github.com/flaviolovatti/api-design-learning) | O contrato de uma API visto de fora: recursos, formatos, semântica HTTP, gRPC e GraphQL, erros, evolução e tempo real | 5 |
 | [software-architecture-learning](https://github.com/flaviolovatti/software-architecture-learning) | Decisões e estrutura de um sistema e dos times: estilos, DDD, migração, testes, registros de decisão e conectividade bancária | 31 |
 | [system-design-learning](https://github.com/flaviolovatti/system-design-learning) | O que acontece entre várias máquinas e em escala: dados, consistência, tráfego, observabilidade e 23 estudos de caso | 100 |
 | [security-learning](https://github.com/flaviolovatti/security-learning) | O que pode dar errado de propósito: identidade e tokens, identidade de workload, chaves e segredos, ameaças e cadeia de suprimentos | 6 |

@@ -95,7 +95,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
 <main>
 
 <header style="display:flex;flex-direction:column;gap:14px">
-  <span class="eyebrow">Nove cadernos · 225 exemplos</span>
+  <span class="eyebrow">Nove cadernos · 226 exemplos</span>
   <h1>Trilha dos cadernos</h1>
   <p class="lede">Cada exemplo tem uma demo executável e uma página com simulador e perguntas de entrevista. Em design patterns, arquitetura, segurança e Java moderno, a maior parte dos exemplos também mostra o código antes e depois da técnica. Os cadernos tratam o mesmo assunto em altitudes diferentes, um caderno leva os mesmos problemas para Go, Rust, Kotlin, TypeScript e Python, outro mostra o que muda quando uma peça do sistema é um modelo de linguagem, e o último lê incidentes públicos como post-mortem. Esta página diz por onde começar e onde um continua o outro.</p>
 </header>
@@ -106,7 +106,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
   <p class="hint">Quando um tema aparece em mais de um caderno, ele tem uma casa, onde recebe o tratamento completo. Nos outros fica uma seção curta, com link para a casa.</p>
   <div class="books">
     <a class="book dp" href="https://flaviolovatti.github.io/design-pattern-learning/"><span class="tag">design-pattern-learning</span><h3>Design patterns</h3><span class="n">57 exemplos</span><p>Padrões dentro de um processo, isto é, como organizar classes e objetos: GoF, padrões de aplicação do Fowler, princípios, idiomas, concorrência local, cliente de API e UI.</p></a>
-    <a class="book api" href="https://flaviolovatti.github.io/api-design-learning/"><span class="tag">api-design-learning</span><h3>Design de API</h3><span class="n">4 exemplos</span><p>O contrato de uma API visto de fora: recursos, formatos, semântica HTTP, gRPC e GraphQL, erros e evolução.</p></a>
+    <a class="book api" href="https://flaviolovatti.github.io/api-design-learning/"><span class="tag">api-design-learning</span><h3>Design de API</h3><span class="n">5 exemplos</span><p>O contrato de uma API visto de fora: recursos, formatos, semântica HTTP, gRPC e GraphQL, erros e evolução.</p></a>
     <a class="book sa" href="https://flaviolovatti.github.io/software-architecture-learning/"><span class="tag">software-architecture-learning</span><h3>Arquitetura de software e qualidade</h3><span class="n">31 exemplos</span><p>Decisões e estrutura de um sistema e dos times: estilos, DDD, migração, testes, registros de decisão e conectividade bancária.</p></a>
     <a class="book sd" href="https://flaviolovatti.github.io/system-design-learning/"><span class="tag">system-design-learning</span><h3>System design</h3><span class="n">100 exemplos</span><p>O que acontece entre várias máquinas e em escala: dados, consistência, tráfego, observabilidade e 23 estudos de caso.</p></a>
     <a class="book sec" href="https://flaviolovatti.github.io/security-learning/"><span class="tag">security-learning</span><h3>Segurança</h3><span class="n">6 exemplos</span><p>O que pode dar errado de propósito: identidade e tokens, identidade de workload, chaves e segredos, ameaças e cadeia de suprimentos.</p></a>
@@ -161,6 +161,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <li><a href="https://flaviolovatti.github.io/api-design-learning/rpc/02-grpc-protobuf.html"><b>02</b>gRPC e Protobuf</a></li>
         <li><a href="https://flaviolovatti.github.io/api-design-learning/graphql/03-graphql.html"><b>03</b>GraphQL</a></li>
         <li><a href="https://flaviolovatti.github.io/api-design-learning/evolucao/04-versionamento.html"><b>04</b>Versionamento</a></li>
+        <li><a href="https://flaviolovatti.github.io/api-design-learning/tempo-real/05-tempo-real.html"><b>05</b>Tempo real</a></li>
       </ul></div></li>
     <li class="sa"><div class="step">
       <span class="where">software-architecture-learning</span>
@@ -410,6 +411,16 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/04-typescript-node.html">04 · TypeScript e Node: event loop e tipos apagados<span class="facet">o tipo some; o parser na borda</span></a></td>
         <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/mcp/05-mcp.html">05 · MCP: escopo, validação, versão, pinning de ferramentas<span class="facet">a versão em cada pedido; a definição da ferramenta fixada</span></a></td>
         <td><a href="https://flaviolovatti.github.io/postmortem-learning/mudanca/03-crowdstrike-2024.html">03 · CrowdStrike 2024: um arquivo de conteúdo que trava o boot<span class="facet">21 campos no arquivo, 20 no leitor</span></a></td></tr>
+      <tr><td>Avisar o cliente sem ele perguntar</td>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/api-design-learning/tempo-real/05-tempo-real.html">05 · Tempo real: SSE, WebSocket e retomada<span class="facet">Last-Event-ID, janela e resync</span></a></td>
+        <td><span class="none">—</span></td>
+        <td><a href="https://flaviolovatti.github.io/system-design-learning/casestudies/34-chat-presence.html">34 · Chat e presença online<span class="facet">o canal e a presença em escala</span></a></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td>
+        <td><span class="none">—</span></td></tr>
       <tr><td>Uma tela, vários serviços</td>
         <td><a href="https://flaviolovatti.github.io/design-pattern-learning/architecture/31-dto.html">31 · DTO</a></td>
         <td><a href="https://flaviolovatti.github.io/api-design-learning/graphql/03-graphql.html">03 · GraphQL: schema, N+1 e custo</a></td>
@@ -467,7 +478,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/modern-java-learning/concorrencia/02-structured-concurrency.html">02 · Structured concurrency e scoped values</a></td>
-        <td><a href="https://flaviolovatti.github.io/polyglot-learning/compilada/01-go-goroutines.html">01 · Go: goroutines, select e vazamentos<span class="facet"><code>context</code> na assinatura</span></a><a href="https://flaviolovatti.github.io/polyglot-learning/compilada/03-kotlin-suspend.html">03 · Kotlin: suspend e cancelamento cooperativo<span class="facet">cancelamento cooperativo</span></a></td>
+        <td><a href="https://flaviolovatti.github.io/polyglot-learning/compilada/01-go-goroutines.html">01 · Go: goroutines, select e vazamentos<span class="facet"><code>context</code> na assinatura</span></a><a href="https://flaviolovatti.github.io/polyglot-learning/compilada/03-kotlin-suspend.html">03 · Kotlin: suspend, cancelamento e escopo estruturado<span class="facet">cancelamento cooperativo</span></a></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>Limitar o recurso de baixo</td>
@@ -497,7 +508,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><a href="https://flaviolovatti.github.io/system-design-learning/traffic/53-tail-latency.html">53 · Latência de cauda em escala<span class="facet">coordinated omission</span></a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/modern-java-learning/medicao/03-medir-antes-de-otimizar.html">03 · Medir antes de otimizar</a></td>
-        <td><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/05-python-gil.html">05 · Python: GIL, processos e tipagem gradual<span class="facet">threads × processos: a relação, não o número</span></a></td>
+        <td><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/05-python-gil.html">05 · Python: GIL, processos, asyncio e tipagem gradual<span class="facet">threads × processos: a relação, não o número</span></a></td>
         <td><a href="https://flaviolovatti.github.io/ai-engineering-learning/evaluation/03-avaliacao.html">03 · Avaliação de sistemas não determinísticos<span class="facet">a resposta varia: intervalo de confiança e gate</span></a></td>
         <td><a href="https://flaviolovatti.github.io/postmortem-learning/mudanca/02-cloudflare-2019.html">02 · Cloudflare 2019: uma regex no WAF, publicada para todos<span class="facet">perfilar cada regra antes de publicar</span></a></td></tr>
       <tr><td>Compartilhar sem corromper</td>
@@ -507,7 +518,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/polyglot-learning/compilada/02-rust-ownership.html">02 · Rust: ownership e Send/Sync<span class="facet">o compilador recusa a corrida</span></a><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/05-python-gil.html">05 · Python: GIL, processos e tipagem gradual<span class="facet">o GIL não torna operações compostas atômicas</span></a></td>
+        <td><a href="https://flaviolovatti.github.io/polyglot-learning/compilada/02-rust-ownership.html">02 · Rust: ownership e Send/Sync<span class="facet">o compilador recusa a corrida</span></a><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/05-python-gil.html">05 · Python: GIL, processos, asyncio e tipagem gradual<span class="facet">o GIL não torna operações compostas atômicas</span></a></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>O tipo que só existe na compilação</td>
@@ -517,7 +528,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td>
-        <td><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/04-typescript-node.html">04 · TypeScript e Node: event loop e tipos apagados<span class="facet">união discriminada sem tipo em runtime</span></a><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/05-python-gil.html">05 · Python: GIL, processos e tipagem gradual<span class="facet">o <code>Any</code> que se espalha</span></a></td>
+        <td><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/04-typescript-node.html">04 · TypeScript e Node: event loop e tipos apagados<span class="facet">união discriminada sem tipo em runtime</span></a><a href="https://flaviolovatti.github.io/polyglot-learning/dinamica/05-python-gil.html">05 · Python: GIL, processos, asyncio e tipagem gradual<span class="facet">o <code>Any</code> que se espalha</span></a></td>
         <td><span class="none">—</span></td>
         <td><span class="none">—</span></td></tr>
       <tr><td>Achar o trecho certo</td>
