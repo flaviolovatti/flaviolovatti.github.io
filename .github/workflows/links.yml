@@ -15,3 +15,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Confere os links do índice
         run: python3 scripts/check_links.py
+      - name: Confere os scripts compartilhados dos cadernos
+        run: python3 scripts/sync_shared.py --remote

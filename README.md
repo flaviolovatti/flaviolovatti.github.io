@@ -28,3 +28,27 @@ python3 scripts/check_links.py --local   # procura cada página nos cadernos clo
 Nos dois modos, o número de cada atalho e de cada ponte tem de ser o do arquivo de destino (`NN-nome.html`). O `--local` também lê o `Launcher` de cada caderno (ou o `examples.tsv`, no polyglot-learning) e confere o título de cada ponte, a contagem de cada cartão e o total do cabeçalho.
 
 O CI roda o modo pela rede a cada push e toda segunda-feira, porque um caderno pode renomear uma página sem mexer aqui. Os títulos e as contagens só são conferidos no `--local`, que precisa dos cadernos clonados ao lado.
+
+## Scripts compartilhados
+
+Os oito cadernos em Java usam o mesmo `scripts/check_docs.py` (a configuração de cada caderno fica dentro dele, escolhida pelo pacote do `Launcher`) e o mesmo `scripts/run_all.sh`. A fonte é `shared/`, aqui. Cada caderno guarda a própria cópia, para que clonar e rodar continue funcionando sem rede e sem este repositório.
+
+```bash
+python3 scripts/sync_shared.py            # compara shared/ com os cadernos clonados ao lado
+python3 scripts/sync_shared.py --write    # copia shared/ por cima das cópias que divergem
+python3 scripts/sync_shared.py --remote   # compara com o main de cada caderno no GitHub, como o CI
+```
+
+Para mudar um desses scripts, edite em `shared/`, rode `--write` e faça o commit em cada caderno. O CI daqui roda o `--remote` junto com os links, então uma cópia editada direto num caderno aparece na segunda-feira seguinte. O polyglot-learning tem o próprio gerador e fica de fora.
+
+A classe `Checks`, que as demos usam para conferir o que afirmam, não entra aqui: tem o pacote de cada caderno e duas formas. Em `api-design-learning` e `security-learning`, `that` e `equal` falham em silêncio, sem mudar o que a demo imprime. Em `modern-java-learning`, `claim` e `finish` imprimem um veredicto por afirmação, porque ali os números dependem da máquina. Um caderno novo copia a forma que serve e ajusta o pacote.
+
+## Versão do JDK
+
+| JDK | Cadernos | Por quê |
+|---|---|---|
+| 25 ou mais recente | design-pattern, software-architecture, system-design, api-design, security, ai-engineering, postmortem | Versão LTS de referência da trilha. Os cinco primeiros nasceram no 21 e subiram para o 25 em dez/2026, para alinhar a trilha. |
+| exatamente 25 | modern-java | Usa recursos em preview (`--enable-preview`); uma classe compilada assim só roda na mesma versão. |
+| — | polyglot | O lado Kotlin compila para a JVM 25; as outras linguagens têm a própria toolchain. |
+
+A trilha sobe de versão junto, de LTS em LTS, e a mudança vale para o caderno inteiro (`pom.xml`, CI, README e as páginas que falam do que é final ou preview). O modern-java é a exceção: acompanha a versão que tem o recurso que cada página mostra.
