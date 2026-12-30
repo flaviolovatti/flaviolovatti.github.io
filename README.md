@@ -41,7 +41,7 @@ python3 scripts/sync_shared.py --remote   # compara com o main de cada caderno n
 
 Para mudar um desses scripts, edite em `shared/`, rode `--write` e faça o commit em cada caderno. O CI daqui roda o `--remote` junto com os links, então uma cópia editada direto num caderno aparece na segunda-feira seguinte. O polyglot-learning tem o próprio gerador e fica de fora.
 
-A classe `Checks`, que as demos usam para conferir o que afirmam, não entra aqui: tem o pacote de cada caderno e duas formas. Em `api-design-learning`, `security-learning`, `system-design-learning` e `design-pattern-learning`, `that` e `equal` falham em silêncio, sem mudar o que a demo imprime. Em `modern-java-learning`, `claim` e `finish` imprimem um veredicto por afirmação, porque ali os números dependem da máquina. Um caderno novo copia a forma que serve e ajusta o pacote.
+A classe `Checks`, que as demos usam para conferir o que afirmam, não entra aqui: tem o pacote de cada caderno e duas formas. Em `api-design-learning`, `security-learning`, `system-design-learning`, `design-pattern-learning` e `software-architecture-learning`, `that` e `equal` falham em silêncio, sem mudar o que a demo imprime. Em `modern-java-learning`, `claim` e `finish` imprimem um veredicto por afirmação, porque ali os números dependem da máquina. Um caderno novo copia a forma que serve e ajusta o pacote.
 
 ## Versão do JDK
 
