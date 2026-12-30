@@ -14,7 +14,8 @@ Uma referência a um exemplo de outro caderno escrita só em texto, sem link, é
 sigla ("SD 77") e o link para a raiz do repositório de outro caderno, em vez da página do exemplo.
 Com --siblings, o link para um exemplo de outro caderno deve dizer "Título do Launcher (repo, NN)"; senão, é aviso.
 Com --run, um bloco de saída é um <pre> logo depois de um rótulo "Saída real" num <p> ou num título (<h2> a <h4>), com
-no máximo um <p class="hint"> entre o título e o <pre>, ou um <pre class="where" data-p>. O bloco tem de ser um trecho
+no máximo um <p class="hint"> entre o título e o <pre>, um <pre class="where" data-p> ou qualquer <pre data-out> (o
+marcador explícito, para quando o rótulo fica longe do bloco, como nas seções do system-design). O bloco tem de ser um trecho
 contíguo e literal da saída da demo. Um título "Saída real" que não leva a um <pre> é aviso, porque a página seria
 pulada em silêncio. O rótulo em <span class="eyebrow">, sobre tabela ou figura, não é comparado.
 Erros fazem o script terminar com código 1. Avisos só são listados.
@@ -538,10 +539,11 @@ def previous_element(t, end):
 
 def output_blocks(t):
     """Os blocos de saída literal de uma página: um <pre> logo depois de um rótulo "Saída real" num <p> ou num título
-    (<h2> a <h4>), com no máximo um <p class="hint"> entre o título e o <pre>; ou um <pre class="where" data-p>."""
+    (<h2> a <h4>), com no máximo um <p class="hint"> entre o título e o <pre>; um <pre class="where" data-p>; ou qualquer
+    <pre data-out>."""
     blocks = []
     for m in re.finditer(r'<pre\b([^>]*)>(.*?)</pre>', t, re.S):
-        if re.search(r'\bdata-p="', m.group(1)) and 'class="where"' in m.group(1):
+        if re.search(r'\sdata-out\b', m.group(1)) or (re.search(r'\bdata-p="', m.group(1)) and 'class="where"' in m.group(1)):
             blocks.append(m.group(2))
             continue
         el = previous_element(t, m.start())
