@@ -13,6 +13,10 @@ Uso, a partir da raiz do repositório:
 Uma referência a um exemplo de outro caderno escrita só em texto, sem link, é erro; também o link cujo texto é só uma
 sigla ("SD 77") e o link para a raiz do repositório de outro caderno, em vez da página do exemplo.
 Com --siblings, o link para um exemplo de outro caderno deve dizer "Título do Launcher (repo, NN)"; senão, é aviso.
+Com --run, um bloco de saída é um <pre> logo depois de um rótulo "Saída real" num <p> ou num título (<h2> a <h4>), com
+no máximo um <p class="hint"> entre o título e o <pre>, ou um <pre class="where" data-p>. O bloco tem de ser um trecho
+contíguo e literal da saída da demo. Um título "Saída real" que não leva a um <pre> é aviso, porque a página seria
+pulada em silêncio. O rótulo em <span class="eyebrow">, sobre tabela ou figura, não é comparado.
 Erros fazem o script terminar com código 1. Avisos só são listados.
 O mesmo arquivo serve aos oito cadernos em Java (design-pattern-learning, software-architecture-learning,
 system-design-learning, api-design-learning, security-learning, modern-java-learning, ai-engineering-learning e
@@ -512,6 +516,56 @@ def contiguous(block, output):
     return any(output[i:i + n] == block for i in range(len(output) - n + 1))
 
 
+LABEL = 'Saída real'
+OPENING = re.compile(r'<(p|h[2-4])\b[^>]*>', re.S)
+
+
+def previous_element(t, end):
+    """O elemento <p> ou <h2>..<h4> que termina logo antes de t[end] (só espaço no meio): (tag, abertura, texto, início)."""
+    head = t[:end].rstrip()
+    m = re.search(r'</(p|h[2-4])>$', head)
+    if not m:
+        return None
+    tag = m.group(1)
+    start = head.rfind('<' + tag, 0, m.start())
+    while start >= 0 and not re.match(r'<%s\b' % tag, head[start:]):
+        start = head.rfind('<' + tag, 0, start)
+    if start < 0:
+        return None
+    opening = OPENING.match(head, start)
+    return tag, opening.group(0) if opening else '', text_of(head[start:m.start()]), start
+
+
+def output_blocks(t):
+    """Os blocos de saída literal de uma página: um <pre> logo depois de um rótulo "Saída real" num <p> ou num título
+    (<h2> a <h4>), com no máximo um <p class="hint"> entre o título e o <pre>; ou um <pre class="where" data-p>."""
+    blocks = []
+    for m in re.finditer(r'<pre\b([^>]*)>(.*?)</pre>', t, re.S):
+        if re.search(r'\bdata-p="', m.group(1)) and 'class="where"' in m.group(1):
+            blocks.append(m.group(2))
+            continue
+        el = previous_element(t, m.start())
+        if el and LABEL not in el[2] and 'class="hint"' in el[1]:
+            before = previous_element(t, el[3])
+            el = before if before and before[0] != 'p' else None
+        if el and LABEL in el[2]:
+            blocks.append(m.group(2))
+    return blocks
+
+
+def unmatched_labels(t):
+    """Títulos (<h2> a <h4>) com "Saída real" que não levam a um bloco reconhecido: a página seria pulada em silêncio."""
+    found = []
+    for m in re.finditer(r'<(h[2-4])\b[^>]*>(.*?)</\1>', t, re.S):
+        if LABEL not in text_of(m.group(2)):
+            continue
+        rest = t[m.end():]
+        nxt = re.match(r'\s*(?:<p class="hint">.*?</p>\s*)?<pre\b', rest, re.S)
+        if not nxt:
+            found.append(text_of(m.group(2)).strip())
+    return found
+
+
 def check_outputs(cfg, package, examples):
     out = compile_classes(cfg)
     try:
@@ -520,8 +574,9 @@ def check_outputs(cfg, package, examples):
             if not os.path.isfile(page):
                 continue
             t = read(page)
-            blocks = [m.group(1) for m in re.finditer(r'Saída real[^<]*</p>\s*<pre class="where">(.*?)</pre>', t, re.S)]
-            blocks += [m.group(1) for m in re.finditer(r'<pre class="where" data-p="[^"]*"[^>]*>(.*?)</pre>', t, re.S)]
+            for label in unmatched_labels(t):
+                warn(rel(page), 'o título "%s" não é seguido de um <pre>: a saída dele não é comparada' % label[:60])
+            blocks = output_blocks(t)
             if not blocks:
                 continue
             if e['num'] in cfg['volatile']:
