@@ -6,12 +6,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-<meta name="description" content="Design patterns, design de API, arquitetura de software, system design, segurança, Java moderno, os mesmos problemas em Go, Rust, Kotlin, TypeScript e Python, engenharia de IA e incidentes públicos lidos como post-mortem: por onde começar e como os nove cadernos se ligam.">
+<meta name="description" content="Design patterns, design de API, arquitetura de software, system design, segurança, Java moderno, os mesmos problemas em Go, Rust, Kotlin, TypeScript e Python, engenharia de IA e incidentes públicos lidos como post-mortem: por onde começar e como os dez cadernos se ligam.">
 <style>
 :root {
   --bg: #F2F4F7; --surface: #FFFFFF; --fg: #18202B; --muted: #5A6678; --line: #D5DCE5;
   --accent: #4B5D73; --accent-soft: #E3E9F0;
-  --dp: #7A4FB5; --dp-soft: #EEE6F8; --sa: #4B5D73; --sa-soft: #E3E9F0; --sd: #1F7A6E; --sd-soft: #DCF0EC; --api: #B4561F; --api-soft: #FBE9DD; --sec: #A3365B; --sec-soft: #F7E4EB; --mj: #2E62A8; --mj-soft: #E2EAF6; --pg: #5E7A1F; --pg-soft: #EDF2DF; --ai: #8A5A00; --ai-soft: #F6EBD5; --pm: #9A2E2E; --pm-soft: #F8E2E0;
+  --dp: #7A4FB5; --dp-soft: #EEE6F8; --sa: #4B5D73; --sa-soft: #E3E9F0; --sd: #1F7A6E; --sd-soft: #DCF0EC; --api: #B4561F; --api-soft: #FBE9DD; --sec: #A3365B; --sec-soft: #F7E4EB; --mj: #2E62A8; --mj-soft: #E2EAF6; --pg: #5E7A1F; --pg-soft: #EDF2DF; --ai: #8A5A00; --ai-soft: #F6EBD5; --pm: #9A2E2E; --pm-soft: #F8E2E0; --app: #0E6F86; --app-soft: #DDEFF4;
   --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -20,14 +20,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0F1318; --surface: #171D24; --fg: #E3E8EE; --muted: #9BA7B5; --line: #2B3440;
     --accent: #9DB0C6; --accent-soft: #1F2A36;
-    --dp: #C3A3EE; --dp-soft: #2A1F3A; --sa: #9DB0C6; --sa-soft: #1F2A36; --sd: #6DD3C2; --sd-soft: #123029; --api: #F0A36B; --api-soft: #3A2414; --sec: #F08BAE; --sec-soft: #3A1A26; --mj: #8DB4EE; --mj-soft: #1A2740; --pg: #B5D36B; --pg-soft: #232B12; --ai: #E0B04A; --ai-soft: #3A2C0E; --pm: #F29A8E; --pm-soft: #3A1816;
+    --dp: #C3A3EE; --dp-soft: #2A1F3A; --sa: #9DB0C6; --sa-soft: #1F2A36; --sd: #6DD3C2; --sd-soft: #123029; --api: #F0A36B; --api-soft: #3A2414; --sec: #F08BAE; --sec-soft: #3A1A26; --mj: #8DB4EE; --mj-soft: #1A2740; --pg: #B5D36B; --pg-soft: #232B12; --ai: #E0B04A; --ai-soft: #3A2C0E; --pm: #F29A8E; --pm-soft: #3A1816; --app: #6CC6DC; --app-soft: #0F2C34;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0F1318; --surface: #171D24; --fg: #E3E8EE; --muted: #9BA7B5; --line: #2B3440;
   --accent: #9DB0C6; --accent-soft: #1F2A36;
-  --dp: #C3A3EE; --dp-soft: #2A1F3A; --sa: #9DB0C6; --sa-soft: #1F2A36; --sd: #6DD3C2; --sd-soft: #123029; --api: #F0A36B; --api-soft: #3A2414; --sec: #F08BAE; --sec-soft: #3A1A26; --mj: #8DB4EE; --mj-soft: #1A2740; --pg: #B5D36B; --pg-soft: #232B12; --ai: #E0B04A; --ai-soft: #3A2C0E; --pm: #F29A8E; --pm-soft: #3A1816;
+  --dp: #C3A3EE; --dp-soft: #2A1F3A; --sa: #9DB0C6; --sa-soft: #1F2A36; --sd: #6DD3C2; --sd-soft: #123029; --api: #F0A36B; --api-soft: #3A2414; --sec: #F08BAE; --sec-soft: #3A1A26; --mj: #8DB4EE; --mj-soft: #1A2740; --pg: #B5D36B; --pg-soft: #232B12; --ai: #E0B04A; --ai-soft: #3A2C0E; --pm: #F29A8E; --pm-soft: #3A1816; --app: #6CC6DC; --app-soft: #0F2C34;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -56,7 +56,7 @@ a { color: var(--accent); }
 .book .tag { font: 600 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c); }
 .book .n { font: 600 0.8rem var(--font-mono); color: var(--muted); }
 .book p { color: var(--muted); font-size: 0.92rem; }
-.dp { --c: var(--dp); --cs: var(--dp-soft); } .sa { --c: var(--sa); --cs: var(--sa-soft); } .sd { --c: var(--sd); --cs: var(--sd-soft); } .api { --c: var(--api); --cs: var(--api-soft); } .sec { --c: var(--sec); --cs: var(--sec-soft); } .mj { --c: var(--mj); --cs: var(--mj-soft); } .pg { --c: var(--pg); --cs: var(--pg-soft); } .ai { --c: var(--ai); --cs: var(--ai-soft); } .pm { --c: var(--pm); --cs: var(--pm-soft); }
+.dp { --c: var(--dp); --cs: var(--dp-soft); } .sa { --c: var(--sa); --cs: var(--sa-soft); } .sd { --c: var(--sd); --cs: var(--sd-soft); } .api { --c: var(--api); --cs: var(--api-soft); } .sec { --c: var(--sec); --cs: var(--sec-soft); } .mj { --c: var(--mj); --cs: var(--mj-soft); } .pg { --c: var(--pg); --cs: var(--pg-soft); } .ai { --c: var(--ai); --cs: var(--ai-soft); } .pm { --c: var(--pm); --cs: var(--pm-soft); } .app { --c: var(--app); --cs: var(--app-soft); }
 
 ol.trail { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
 ol.trail > li { position: relative; padding: 0 0 28px 44px; }
@@ -95,7 +95,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
 <main>
 
 <header style="display:flex;flex-direction:column;gap:14px">
-  <span class="eyebrow">Nove cadernos · 228 exemplos</span>
+  <span class="eyebrow">Dez cadernos · 228 exemplos</span>
   <h1>Trilha dos cadernos</h1>
   <p class="lede">Cada exemplo tem uma demo executável e uma página com simulador e perguntas de entrevista. Em design patterns, arquitetura, segurança e Java moderno, a maior parte dos exemplos também mostra o código antes e depois da técnica. Os cadernos tratam o mesmo assunto em altitudes diferentes, um caderno leva os mesmos problemas para Go, Rust, Kotlin, TypeScript e Python, outro mostra o que muda quando uma peça do sistema é um modelo de linguagem, e o último lê incidentes públicos como post-mortem. Esta página diz por onde começar e onde um continua o outro.</p>
 </header>
@@ -114,6 +114,14 @@ footer { color: var(--muted); font-size: 0.85rem; }
     <a class="book pg" href="https://flaviolovatti.github.io/polyglot-learning/"><span class="tag">polyglot-learning</span><h3>Fora da JVM</h3><span class="n">5 exemplos</span><p>O que muda quando o runtime ou o sistema de tipos é outro, em Go, Rust, Kotlin, TypeScript e Python, sempre em contraste com a JVM.</p></a>
     <a class="book ai" href="https://flaviolovatti.github.io/ai-engineering-learning/"><span class="tag">ai-engineering-learning</span><h3>Com um modelo de linguagem</h3><span class="n">8 exemplos</span><p>O que muda quando uma peça do sistema é um modelo de linguagem: saída que varia, custo por token, texto que vira instrução, ferramentas e avaliação.</p></a>
     <a class="book pm" href="https://flaviolovatti.github.io/postmortem-learning/"><span class="tag">postmortem-learning</span><h3>Num incidente</h3><span class="n">8 exemplos</span><p>Incidentes públicos lidos como post-mortem: linha do tempo, fatores contribuintes, o que a recuperação precisou e qual ação corretiva encurta cada fase.</p></a>
+  </div>
+</section>
+<section aria-labelledby="themes-h">
+  <span class="eyebrow">Cadernos por tema</span>
+  <h2 id="themes-h">Um tema por caderno, em níveis</h2>
+  <p class="hint">Os cadernos grandes estão sendo divididos em cadernos menores, um por tema, com os exemplos em níveis na ordem de estudo, o que você sabe ao fim de cada nível e uma marca de estudado que fica no seu navegador. As páginas vêm dos cadernos acima e já estão na contagem do topo.</p>
+  <div class="books">
+    <a class="book app" href="https://flaviolovatti.github.io/arquitetura-de-aplicacao/"><span class="tag">arquitetura-de-aplicacao</span><h3>Arquitetura de aplicação</h3><span class="n">10 exemplos</span><p>Como organizar o código de uma aplicação em quatro níveis: fronteiras da aplicação, persistência sem vazar, dependências para dentro e a forma do projeto inteiro.</p></a>
   </div>
 </section>
 
@@ -589,7 +597,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
 </section>
 
 <footer>
-  <p>Cada caderno é um repositório no GitHub, com o código, as demos e um checador que confere páginas, saídas e os links entre os nove.</p>
+  <p>Cada caderno é um repositório no GitHub, com o código, as demos e um checador que confere páginas, saídas e os links entre os dez.</p>
 </footer>
 
 </main>

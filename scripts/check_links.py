@@ -8,7 +8,7 @@ Nos dois modos, o número de cada atalho (<b>NN</b>) e de cada ponte ("NN · ...
 tem de ser o do arquivo de destino (NN-nome.html). Com --local, também confere,
 contra o Launcher de cada caderno (ou o examples.tsv, no polyglot-learning), o título de cada ponte ("NN · título do Launcher",
 com o aspecto opcional em <span class="facet">), a contagem de cada cartão e o
-total do cabeçalho.
+total do cabeçalho (que não soma os cadernos por tema, feitos de páginas já contadas).
 
 Termina com código 1 se algum link não abrir ou alguma conferência falhar.
 """
@@ -24,7 +24,10 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://flaviolovatti.github.io/'
 REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning', 'security-learning',
-         'modern-java-learning', 'polyglot-learning', 'ai-engineering-learning', 'postmortem-learning')
+         'modern-java-learning', 'polyglot-learning', 'ai-engineering-learning', 'postmortem-learning',
+         'arquitetura-de-aplicacao')
+# Cadernos por tema: reúnem páginas que já estão nos cadernos acima e por isso não entram no total do cabeçalho.
+THEMED = ('arquitetura-de-aplicacao',)
 ENTRY = re.compile(r'new Example\(\s*"([^"]+)",\s*"([^"]+)",\s*"((?:[^"\\]|\\.)*)",\s*"([^"]+)"')
 
 
@@ -93,7 +96,7 @@ def check_titles_and_counts():
             bad.append((repo, 'cartão diz %s exemplos, o caderno tem %d' % (n, len(examples[repo]))))
     total = re.search(r'cadernos · (\d+) exemplos', t)
     if total and all(v is not None for v in examples.values()):
-        real = sum(len(v) for v in examples.values())
+        real = sum(len(v) for repo, v in examples.items() if repo not in THEMED)
         if int(total.group(1)) != real:
             bad.append(('cabeçalho', 'diz %s exemplos, os cadernos somam %d' % (total.group(1), real)))
     return bad

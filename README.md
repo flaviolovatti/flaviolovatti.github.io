@@ -1,6 +1,6 @@
 # Trilha dos cadernos
 
-Página de entrada dos nove cadernos de estudo, oito em Java e um em outras linguagens, publicada em https://flaviolovatti.github.io/.
+Página de entrada dos dez cadernos de estudo, nove em Java e um em outras linguagens, publicada em https://flaviolovatti.github.io/.
 
 | Caderno | O que trata | Exemplos |
 |---|---|---|
@@ -13,6 +13,14 @@ Página de entrada dos nove cadernos de estudo, oito em Java e um em outras ling
 | [polyglot-learning](https://github.com/flaviolovatti/polyglot-learning) | O que muda quando o runtime ou o sistema de tipos é outro, em Go, Rust, Kotlin, TypeScript e Python, sempre em contraste com a JVM | 5 |
 | [ai-engineering-learning](https://github.com/flaviolovatti/ai-engineering-learning) | O que muda quando uma peça do sistema é um modelo de linguagem: saída que varia, custo por token, texto que vira instrução, ferramentas e avaliação | 8 |
 | [postmortem-learning](https://github.com/flaviolovatti/postmortem-learning) | Incidentes públicos lidos como post-mortem: linha do tempo, fatores contribuintes, o que a recuperação precisou e qual ação corretiva encurta cada fase | 8 |
+
+### Cadernos por tema
+
+Os cadernos grandes estão sendo divididos em cadernos menores, um por tema, com os exemplos em níveis na ordem de estudo, metas por nível ("ao terminar você sabe") e uma marca de estudado guardada no navegador. As páginas vêm dos cadernos acima, por isso o total do cabeçalho do `index.html` não as conta de novo.
+
+| Caderno | O que trata | Exemplos |
+|---|---|---|
+| [arquitetura-de-aplicacao](https://github.com/flaviolovatti/arquitetura-de-aplicacao) | Como organizar o código de uma aplicação em quatro níveis: fronteiras da aplicação, persistência sem vazar, dependências para dentro e a forma do projeto inteiro | 10 |
 
 O `index.html` é curado à mão: a trilha em cinco altitudes, as sete trilhas paralelas (testes, conectividade bancária, segurança, JVM, fora da JVM, com um modelo e num incidente) e os temas que têm página em mais de um caderno. A lista completa de cada caderno fica no índice dele, e cada lista de atalhos que não traz tudo termina num link "… no índice".
 
