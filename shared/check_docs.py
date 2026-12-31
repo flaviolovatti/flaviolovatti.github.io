@@ -7,7 +7,7 @@ Uso, a partir da raiz do repositório:
 
     python3 scripts/check_docs.py          # conferências estáticas
     python3 scripts/check_docs.py --run    # também compila e compara as saídas das demos
-    python3 scripts/check_docs.py --siblings   # também confere os links para os outros oito cadernos e para a
+    python3 scripts/check_docs.py --siblings   # também confere os links para os outros nove cadernos e para a
                                                # trilha (flaviolovatti.github.io), se estiverem clonados ao lado deste
 
 Uma referência a um exemplo de outro caderno escrita só em texto, sem link, é erro; também o link cujo texto é só uma
@@ -19,9 +19,9 @@ marcador explícito, para quando o rótulo fica longe do bloco, como nas seçõe
 contíguo e literal da saída da demo. Um título "Saída real" que não leva a um <pre> é aviso, porque a página seria
 pulada em silêncio. O rótulo em <span class="eyebrow">, sobre tabela ou figura, não é comparado.
 Erros fazem o script terminar com código 1. Avisos só são listados.
-O mesmo arquivo serve aos oito cadernos em Java (design-pattern-learning, software-architecture-learning,
-system-design-learning, api-design-learning, security-learning, modern-java-learning, ai-engineering-learning e
-postmortem-learning): a configuração é escolhida pelo pacote do Launcher. O caderno polyglot-learning tem o próprio
+O mesmo arquivo serve aos nove cadernos em Java (design-pattern-learning, software-architecture-learning,
+system-design-learning, api-design-learning, security-learning, modern-java-learning, ai-engineering-learning,
+postmortem-learning e arquitetura-de-aplicacao): a configuração é escolhida pelo pacote do Launcher. O caderno polyglot-learning tem o próprio
 gerador (scripts/build_pages.py) e entra aqui só como vizinho: os títulos dele vêm do examples.tsv. javac e java vêm
 de $JAVA_HOME, se definido; flags extras da JVM das demos, de .mvn/jvm-demo.flags, se existir (o mesmo arquivo que
 scripts/run_all.sh lê).
@@ -58,6 +58,8 @@ CONFIG = {
     'apidesign': dict(nav='all', index='cards', caderno=True, volatile=set()),
     'aiengineering': dict(nav='all', index='cards', caderno=True, volatile=set()),
     'postmortem': dict(nav='all', index='cards', caderno=True, volatile=set()),
+    # cadernos por tema (reorganização de 2026): um tema por repositório, exemplos em docs/nivel-N/
+    'aplicacao': dict(nav='all', index='cards', caderno=True, volatile=set()),
     'modernjava': dict(nav='all', index='cards', caderno=True, volatile=set(),
                        javac=['--release', '25', '--enable-preview', '--add-modules', 'jdk.incubator.vector']),
 }
@@ -242,7 +244,8 @@ def check_links():
 
 PAGES = 'https://flaviolovatti.github.io/'
 REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning',
-         'security-learning', 'modern-java-learning', 'polyglot-learning', 'ai-engineering-learning', 'postmortem-learning')
+         'security-learning', 'modern-java-learning', 'polyglot-learning', 'ai-engineering-learning', 'postmortem-learning',
+         'arquitetura-de-aplicacao')
 TRAIL = 'flaviolovatti.github.io'
 
 
@@ -335,11 +338,12 @@ OTHER_NAMES = {
     'polyglot-learning': r'polyglot-learning|caderno poliglota',
     'ai-engineering-learning': r'ai-engineering-learning|caderno de engenharia de ia',
     'postmortem-learning': r'postmortem-learning|caderno de post-mortems',
+    'arquitetura-de-aplicacao': r'arquitetura-de-aplicacao|caderno de arquitetura de aplica(?:ção|cao)',
 }
 SELF_REPO = {'designpatterns': 'design-pattern-learning', 'softwarearchitecture': 'software-architecture-learning',
              'systemdesign': 'system-design-learning', 'apidesign': 'api-design-learning', 'security': 'security-learning',
              'modernjava': 'modern-java-learning', 'aiengineering': 'ai-engineering-learning',
-             'postmortem': 'postmortem-learning'}
+             'postmortem': 'postmortem-learning', 'aplicacao': 'arquitetura-de-aplicacao'}
 
 
 def check_text_references(package):

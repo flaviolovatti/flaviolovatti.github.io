@@ -31,7 +31,7 @@ O CI roda o modo pela rede a cada push e toda segunda-feira, porque um caderno p
 
 ## Scripts compartilhados
 
-Os oito cadernos em Java usam o mesmo `scripts/check_docs.py` (a configuração de cada caderno fica dentro dele, escolhida pelo pacote do `Launcher`) e o mesmo `scripts/run_all.sh`. A fonte é `shared/`, aqui. Cada caderno guarda a própria cópia, para que clonar e rodar continue funcionando sem rede e sem este repositório.
+Os nove cadernos em Java usam o mesmo `scripts/check_docs.py` (a configuração de cada caderno fica dentro dele, escolhida pelo pacote do `Launcher`) e o mesmo `scripts/run_all.sh`. A fonte é `shared/`, aqui. Cada caderno guarda a própria cópia, para que clonar e rodar continue funcionando sem rede e sem este repositório.
 
 ```bash
 python3 scripts/sync_shared.py            # compara shared/ com os cadernos clonados ao lado
