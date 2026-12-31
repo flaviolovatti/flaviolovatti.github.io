@@ -7,7 +7,7 @@ Uso, a partir da raiz do repositório:
 
     python3 scripts/check_docs.py          # conferências estáticas
     python3 scripts/check_docs.py --run    # também compila e compara as saídas das demos
-    python3 scripts/check_docs.py --siblings   # também confere os links para os outros dez cadernos e para a
+    python3 scripts/check_docs.py --siblings   # também confere os links para os outros onze cadernos e para a
                                                # trilha (flaviolovatti.github.io), se estiverem clonados ao lado deste
 
 Uma referência a um exemplo de outro caderno escrita só em texto, sem link, é erro; também o link cujo texto é só uma
@@ -19,9 +19,9 @@ marcador explícito, para quando o rótulo fica longe do bloco, como nas seçõe
 contíguo e literal da saída da demo. Um título "Saída real" que não leva a um <pre> é aviso, porque a página seria
 pulada em silêncio. O rótulo em <span class="eyebrow">, sobre tabela ou figura, não é comparado.
 Erros fazem o script terminar com código 1. Avisos só são listados.
-O mesmo arquivo serve aos dez cadernos em Java (design-pattern-learning, software-architecture-learning,
+O mesmo arquivo serve aos onze cadernos em Java (design-pattern-learning, software-architecture-learning,
 system-design-learning, api-design-learning, security-learning, modern-java-learning, ai-engineering-learning,
-postmortem-learning, arquitetura-de-aplicacao e apis): a configuração é escolhida pelo pacote do Launcher. O caderno polyglot-learning tem o próprio
+postmortem-learning, arquitetura-de-aplicacao, apis e processamento-de-dados): a configuração é escolhida pelo pacote do Launcher. O caderno polyglot-learning tem o próprio
 gerador (scripts/build_pages.py) e entra aqui só como vizinho: os títulos dele vêm do examples.tsv. javac e java vêm
 de $JAVA_HOME, se definido; flags extras da JVM das demos, de .mvn/jvm-demo.flags, se existir (o mesmo arquivo que
 scripts/run_all.sh lê).
@@ -61,6 +61,7 @@ CONFIG = {
     # cadernos por tema (reorganização de 2026): um tema por repositório, exemplos em docs/nivel-N/
     'aplicacao': dict(nav='all', index='cards', caderno=True, volatile=set()),
     'apis': dict(nav='all', index='cards', caderno=True, volatile=set()),
+    'dados': dict(nav='all', index='cards', caderno=True, volatile=set()),
     'modernjava': dict(nav='all', index='cards', caderno=True, volatile=set(),
                        javac=['--release', '25', '--enable-preview', '--add-modules', 'jdk.incubator.vector']),
 }
@@ -246,7 +247,7 @@ def check_links():
 PAGES = 'https://flaviolovatti.github.io/'
 REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning',
          'security-learning', 'modern-java-learning', 'polyglot-learning', 'ai-engineering-learning', 'postmortem-learning',
-         'arquitetura-de-aplicacao', 'apis')
+         'arquitetura-de-aplicacao', 'apis', 'processamento-de-dados')
 TRAIL = 'flaviolovatti.github.io'
 
 
@@ -340,12 +341,13 @@ OTHER_NAMES = {
     'ai-engineering-learning': r'ai-engineering-learning|caderno de engenharia de ia',
     'postmortem-learning': r'postmortem-learning|caderno de post-mortems',
     'arquitetura-de-aplicacao': r'arquitetura-de-aplicacao|caderno de arquitetura de aplica(?:ção|cao)',
+    'processamento-de-dados': r'processamento-de-dados|caderno de processamento de dados',
     'apis': r'caderno de apis|apis(?=\s*,\s*(?:exemplo\s+)?\d)',
 }
 SELF_REPO = {'designpatterns': 'design-pattern-learning', 'softwarearchitecture': 'software-architecture-learning',
              'systemdesign': 'system-design-learning', 'apidesign': 'api-design-learning', 'security': 'security-learning',
              'modernjava': 'modern-java-learning', 'aiengineering': 'ai-engineering-learning',
-             'postmortem': 'postmortem-learning', 'aplicacao': 'arquitetura-de-aplicacao', 'apis': 'apis'}
+             'postmortem': 'postmortem-learning', 'aplicacao': 'arquitetura-de-aplicacao', 'apis': 'apis', 'dados': 'processamento-de-dados'}
 
 
 def check_text_references(package):
