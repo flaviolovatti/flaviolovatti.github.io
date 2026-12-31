@@ -25,9 +25,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://flaviolovatti.github.io/'
 REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning', 'security-learning',
          'modern-java-learning', 'polyglot-learning', 'ai-engineering-learning', 'postmortem-learning',
-         'arquitetura-de-aplicacao')
+         'arquitetura-de-aplicacao', 'apis')
 # Cadernos por tema: reúnem páginas que já estão nos cadernos acima e por isso não entram no total do cabeçalho.
-THEMED = ('arquitetura-de-aplicacao',)
+THEMED = ('arquitetura-de-aplicacao', 'apis')
 ENTRY = re.compile(r'new Example\(\s*"([^"]+)",\s*"([^"]+)",\s*"((?:[^"\\]|\\.)*)",\s*"([^"]+)"')
 
 
