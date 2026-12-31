@@ -1,6 +1,6 @@
 # Trilha dos cadernos
 
-Página de entrada dos treze cadernos de estudo, doze em Java e um em outras linguagens, publicada em https://flaviolovatti.github.io/.
+Página de entrada dos catorze cadernos de estudo, treze em Java e um em outras linguagens, publicada em https://flaviolovatti.github.io/.
 
 | Caderno | O que trata | Exemplos |
 |---|---|---|
@@ -24,6 +24,7 @@ Os cadernos grandes estão sendo divididos em cadernos menores, um por tema, com
 | [apis](https://github.com/flaviolovatti/apis) | O contrato de uma API visto de fora em três níveis: estilos de contrato (REST, gRPC, GraphQL e tempo real), evoluir sem quebrar e o gateway na frente de muitas APIs | 8 |
 | [processamento-de-dados](https://github.com/flaviolovatti/processamento-de-dados) | O que acontece com os dados depois que a aplicação grava, em três níveis: processamento em lote, dados para análise e dados em movimento | 6 |
 | [modelagem-de-dominio](https://github.com/flaviolovatti/modelagem-de-dominio) | Como o código passa a falar a língua do negócio, em três níveis: dentro do agregado, em volta do agregado e entre contextos | 9 |
+| [evolucao-arquitetural](https://github.com/flaviolovatti/evolucao-arquitetural) | Como uma arquitetura muda sem se perder, em três níveis: decidir e documentar, proteger a arquitetura e trocar sem parar | 9 |
 
 O `index.html` é curado à mão: a trilha em cinco altitudes, as sete trilhas paralelas (testes, conectividade bancária, segurança, JVM, fora da JVM, com um modelo e num incidente) e os temas que têm página em mais de um caderno. A lista completa de cada caderno fica no índice dele, e cada lista de atalhos que não traz tudo termina num link "… no índice".
 
@@ -42,7 +43,7 @@ O CI roda o modo pela rede a cada push e toda segunda-feira, porque um caderno p
 
 ## Scripts compartilhados
 
-Os doze cadernos em Java usam o mesmo `scripts/check_docs.py` (a configuração de cada caderno fica dentro dele, escolhida pelo pacote do `Launcher`) e o mesmo `scripts/run_all.sh`. A fonte é `shared/`, aqui. Cada caderno guarda a própria cópia, para que clonar e rodar continue funcionando sem rede e sem este repositório.
+Os treze cadernos em Java usam o mesmo `scripts/check_docs.py` (a configuração de cada caderno fica dentro dele, escolhida pelo pacote do `Launcher`) e o mesmo `scripts/run_all.sh`. A fonte é `shared/`, aqui. Cada caderno guarda a própria cópia, para que clonar e rodar continue funcionando sem rede e sem este repositório.
 
 ```bash
 python3 scripts/sync_shared.py            # compara shared/ com os cadernos clonados ao lado

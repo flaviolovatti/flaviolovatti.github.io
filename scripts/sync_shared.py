@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mantém iguais, nos doze cadernos em Java, os scripts que todos usam.
+"""Mantém iguais, nos treze cadernos em Java, os scripts que todos usam.
 
     python3 scripts/sync_shared.py            # compara shared/ com os cadernos clonados ao lado
     python3 scripts/sync_shared.py --write    # copia shared/ por cima das cópias que divergem
@@ -22,7 +22,7 @@ SHARED = os.path.join(ROOT, 'shared')
 FILES = ('check_docs.py', 'run_all.sh')
 REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning',
          'security-learning', 'modern-java-learning', 'ai-engineering-learning', 'postmortem-learning',
-         'arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio')
+         'arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio', 'evolucao-arquitetural')
 RAW = 'https://raw.githubusercontent.com/flaviolovatti/%s/main/scripts/%s'
 
 
