@@ -28,7 +28,7 @@ Página de entrada dos vinte e um cadernos de estudo, vinte em Java e um em outr
 
 ## Endereços antigos
 
-Os oito cadernos originais foram divididos nos cadernos por tema em 1º de janeiro de 2027. Quando o repositório de um deles é deletado, o GitHub Pages passa a servir `flaviolovatti.github.io/<caderno>/...` a partir deste repositório. Por isso cada pasta com o nome de um caderno deletado (hoje, `postmortem-learning/`) tem uma página por endereço antigo, que leva à mesma página no caderno por tema, e um `index.html` que leva ao caderno que recebeu as páginas. O histórico git completo dos oito está na release [Histórico dos cadernos originais](https://github.com/flaviolovatti/flaviolovatti.github.io/releases/tag/historico-cadernos-originais).
+Os oito cadernos originais foram divididos nos cadernos por tema em 1º de janeiro de 2027. Sem o repositório de um deles, o GitHub Pages passa a servir `flaviolovatti.github.io/<caderno>/...` a partir deste repositório. Os oito foram deletados, e por isso cada um tem aqui uma pasta com o próprio nome e uma página por endereço antigo, que leva à mesma página no caderno por tema. O `index.html` da pasta leva ao caderno que recebeu as páginas ou, quando elas se espalharam por vários temas, à trilha. O histórico git completo dos oito está na release [Histórico dos cadernos originais](https://github.com/flaviolovatti/flaviolovatti.github.io/releases/tag/historico-cadernos-originais).
 
 ## Conferindo os links
 
