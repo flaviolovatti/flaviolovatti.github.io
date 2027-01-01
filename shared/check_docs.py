@@ -7,7 +7,7 @@ Uso, a partir da raiz do repositório:
 
     python3 scripts/check_docs.py          # conferências estáticas
     python3 scripts/check_docs.py --run    # também compila e compara as saídas das demos
-    python3 scripts/check_docs.py --siblings   # também confere os links para os outros vinte e oito cadernos e para a
+    python3 scripts/check_docs.py --siblings   # também confere os links para os outros vinte cadernos e para a
                                                # trilha (flaviolovatti.github.io), se estiverem clonados ao lado deste
 
 Uma referência a um exemplo de outro caderno escrita só em texto, sem link, é erro; também o link cujo texto é só uma
@@ -19,9 +19,7 @@ marcador explícito, para quando o rótulo fica longe do bloco, como nas seçõe
 contíguo e literal da saída da demo. Um título "Saída real" que não leva a um <pre> é aviso, porque a página seria
 pulada em silêncio. O rótulo em <span class="eyebrow">, sobre tabela ou figura, não é comparado.
 Erros fazem o script terminar com código 1. Avisos só são listados.
-O mesmo arquivo serve aos vinte e oito cadernos em Java (design-pattern-learning, software-architecture-learning,
-system-design-learning, api-design-learning, security-learning, modern-java-learning, ai-engineering-learning,
-postmortem-learning, arquitetura-de-aplicacao, apis, processamento-de-dados, modelagem-de-dominio, evolucao-arquitetural, armazenamento, replicacao-e-particionamento, consenso-e-coordenacao, trafego-e-cache, padroes-gof, principios-e-idiomas, mensageria-e-integracao, resiliencia, testes, pagamentos-e-bancos, seguranca, engenharia-de-ia, observabilidade-e-incidentes, estudos-de-caso e concorrencia-e-desempenho): a configuração é escolhida pelo pacote do Launcher. O caderno polyglot-learning tem o próprio
+O mesmo arquivo serve aos vinte cadernos em Java (arquitetura-de-aplicacao, apis, processamento-de-dados, modelagem-de-dominio, evolucao-arquitetural, armazenamento, replicacao-e-particionamento, consenso-e-coordenacao, trafego-e-cache, padroes-gof, principios-e-idiomas, mensageria-e-integracao, resiliencia, testes, pagamentos-e-bancos, seguranca, engenharia-de-ia, observabilidade-e-incidentes, estudos-de-caso e concorrencia-e-desempenho): a configuração é escolhida pelo pacote do Launcher. O caderno polyglot-learning tem o próprio
 gerador (scripts/build_pages.py) e entra aqui só como vizinho: os títulos dele vêm do examples.tsv. javac e java vêm
 de $JAVA_HOME, se definido; flags extras da JVM das demos, de .mvn/jvm-demo.flags, se existir (o mesmo arquivo que
 scripts/run_all.sh lê).
@@ -42,23 +40,14 @@ if '--root' in sys.argv:
 DOCS = os.path.join(ROOT, 'docs')
 SRC = os.path.join(ROOT, 'src', 'main', 'java')
 
-# Oito cadernos em Java (o nono, polyglot-learning, só aparece como vizinho): design-pattern-learning,
-# software-architecture-learning, system-design-learning, api-design-learning, security-learning, modern-java-learning,
-# ai-engineering-learning e postmortem-learning.
+# Um caderno por tema, exemplos em docs/nivel-N/ (o polyglot-learning só aparece como vizinho). Os oito cadernos
+# originais foram arquivados em 1º/jan/2027 e saíram daqui: a cópia deles fica com a configuração que tinham.
 # nav:      "all" = cada página lista todos os exemplos, na ordem do Launcher; "dir" = só os do próprio grupo.
 # index:    "filter" = itens <li data-g> com botões de filtro e contagens; "cards" = cartões por seção.
 # caderno:  as páginas usam docs/assets/caderno.css.
 # volatile: demos cuja saída muda a cada execução (medem tempo ou memória de verdade).
 # javac:    flags extras do javac (opcional).
 CONFIG = {
-    'security': dict(nav='all', index='cards', caderno=True, volatile=set()),
-    'designpatterns': dict(nav='all', index='filter', caderno=True, volatile={'02', '03', '09', '12', '16'}),
-    'softwarearchitecture': dict(nav='all', index='cards', caderno=True, volatile=set()),
-    'systemdesign': dict(nav='dir', index='filter', caderno=False, volatile={'31'}),
-    'apidesign': dict(nav='all', index='cards', caderno=True, volatile=set()),
-    'aiengineering': dict(nav='all', index='cards', caderno=True, volatile=set()),
-    'postmortem': dict(nav='all', index='cards', caderno=True, volatile=set()),
-    # cadernos por tema (reorganização de 2026): um tema por repositório, exemplos em docs/nivel-N/
     'aplicacao': dict(nav='all', index='cards', caderno=True, volatile=set()),
     'apis': dict(nav='all', index='cards', caderno=True, volatile=set()),
     'dados': dict(nav='all', index='cards', caderno=True, volatile=set()),
@@ -80,8 +69,6 @@ CONFIG = {
     'casos': dict(nav='all', index='cards', caderno=True, volatile=set()),
     'concorrencia': dict(nav='all', index='cards', caderno=True, volatile=set(),
                           javac=['--release', '25', '--enable-preview', '--add-modules', 'jdk.incubator.vector']),
-    'modernjava': dict(nav='all', index='cards', caderno=True, volatile=set(),
-                       javac=['--release', '25', '--enable-preview', '--add-modules', 'jdk.incubator.vector']),
 }
 
 errors, warnings = [], []
@@ -263,9 +250,7 @@ def check_links():
 
 
 PAGES = 'https://flaviolovatti.github.io/'
-REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning',
-         'security-learning', 'modern-java-learning', 'polyglot-learning', 'ai-engineering-learning', 'postmortem-learning',
-         'arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio',
+REPOS = ('polyglot-learning', 'arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio',
          'evolucao-arquitetural', 'armazenamento', 'replicacao-e-particionamento', 'consenso-e-coordenacao', 'trafego-e-cache', 'padroes-gof', 'principios-e-idiomas', 'mensageria-e-integracao', 'resiliencia', 'testes', 'pagamentos-e-bancos', 'seguranca', 'engenharia-de-ia', 'observabilidade-e-incidentes', 'estudos-de-caso', 'concorrencia-e-desempenho')
 TRAIL = 'flaviolovatti.github.io'
 
@@ -350,15 +335,7 @@ def check_sibling_labels(page, found):
 
 # Como cada caderno se refere aos outros quando escreve o nome por extenso.
 OTHER_NAMES = {
-    'security-learning': r'security-learning|caderno de seguran(?:ça|ca)',
-    'design-pattern-learning': r'design-pattern-learning|caderno de (?:design )?patterns',
-    'software-architecture-learning': r'software-architecture-learning|caderno de arquitetura',
-    'system-design-learning': r'system-design-learning|(?:caderno de )?system design',
-    'api-design-learning': r'api-design-learning|caderno de (?:design de )?api',
-    'modern-java-learning': r'modern-java-learning|caderno de java moderno',
     'polyglot-learning': r'polyglot-learning|caderno poliglota',
-    'ai-engineering-learning': r'ai-engineering-learning|caderno de engenharia de ia',
-    'postmortem-learning': r'postmortem-learning|caderno de post-mortems',
     'arquitetura-de-aplicacao': r'arquitetura-de-aplicacao|caderno de arquitetura de aplica(?:ção|cao)',
     'processamento-de-dados': r'processamento-de-dados|caderno de processamento de dados',
     'modelagem-de-dominio': r'modelagem-de-dominio|caderno de modelagem de dom(?:í|i)nio',
@@ -380,11 +357,7 @@ OTHER_NAMES = {
     'concorrencia-e-desempenho': r'concorrencia-e-desempenho|caderno de concorr.ncia e desempenho',
     'apis': r'caderno de apis|apis(?=\s*,\s*(?:exemplo\s+)?\d)',
 }
-SELF_REPO = {'designpatterns': 'design-pattern-learning', 'softwarearchitecture': 'software-architecture-learning',
-             'systemdesign': 'system-design-learning', 'apidesign': 'api-design-learning', 'security': 'security-learning',
-             'modernjava': 'modern-java-learning', 'aiengineering': 'ai-engineering-learning',
-             'postmortem': 'postmortem-learning', 'aplicacao': 'arquitetura-de-aplicacao', 'apis': 'apis', 'dados': 'processamento-de-dados', 'dominio': 'modelagem-de-dominio',
-             'evolucao': 'evolucao-arquitetural', 'armazenamento': 'armazenamento', 'replicacao': 'replicacao-e-particionamento', 'consenso': 'consenso-e-coordenacao', 'trafego': 'trafego-e-cache', 'gof': 'padroes-gof', 'principios': 'principios-e-idiomas', 'mensageria': 'mensageria-e-integracao', 'resiliencia': 'resiliencia', 'testes': 'testes', 'pagamentos': 'pagamentos-e-bancos', 'seguranca': 'seguranca', 'ia': 'engenharia-de-ia', 'observabilidade': 'observabilidade-e-incidentes', 'casos': 'estudos-de-caso', 'concorrencia': 'concorrencia-e-desempenho'}
+SELF_REPO = {'aplicacao': 'arquitetura-de-aplicacao', 'apis': 'apis', 'dados': 'processamento-de-dados', 'dominio': 'modelagem-de-dominio', 'evolucao': 'evolucao-arquitetural', 'armazenamento': 'armazenamento', 'replicacao': 'replicacao-e-particionamento', 'consenso': 'consenso-e-coordenacao', 'trafego': 'trafego-e-cache', 'gof': 'padroes-gof', 'principios': 'principios-e-idiomas', 'mensageria': 'mensageria-e-integracao', 'resiliencia': 'resiliencia', 'testes': 'testes', 'pagamentos': 'pagamentos-e-bancos', 'seguranca': 'seguranca', 'ia': 'engenharia-de-ia', 'observabilidade': 'observabilidade-e-incidentes', 'casos': 'estudos-de-caso', 'concorrencia': 'concorrencia-e-desempenho'}
 
 
 def check_text_references(package):
@@ -404,10 +377,8 @@ def check_text_references(package):
                   if re.fullmatch(r'[A-Z]{1,3} ?\d{1,3}', text_of(m.group(1)).strip())]
         if siglas:
             err(rel(page), '%d link(s) com sigla no lugar do título, ex.: "%s"' % (len(siglas), siglas[0]))
-        # o aviso de caderno arquivado aponta de propósito para a raiz dos cadernos que receberam as páginas
         roots = re.findall(r'href="https://(?:github\.com/flaviolovatti|flaviolovatti\.github\.io)/(%s)/?(?:index\.html)?"'
-                           % '|'.join(r for r in REPOS if r != SELF_REPO[package]),
-                           re.sub(r'<aside class="arquivado".*?</aside>', ' ', t, flags=re.S))
+                           % '|'.join(r for r in REPOS if r != SELF_REPO[package]), t)
         if roots:
             err(rel(page), '%d link(s) para a raiz de outro caderno, ex.: %s; aponte para a página do exemplo' % (len(roots), roots[0]))
 

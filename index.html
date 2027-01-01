@@ -103,7 +103,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
 <section aria-labelledby="books-h">
   <span class="eyebrow">Os cadernos</span>
   <h2 id="books-h">Vinte e um cadernos, um tema para cada</h2>
-  <p class="hint">Cada caderno por tema traz os exemplos em níveis, na ordem de estudo, diz o que você sabe ao fim de cada nível e guarda no seu navegador a marca do que já foi estudado. O último, fora da JVM, segue a numeração própria. Quando um tema aparece em mais de um caderno, ele tem uma casa, onde recebe o tratamento completo. Nos outros fica uma seção curta, com link para a casa.</p>
+  <p class="hint">Cada caderno por tema traz os exemplos em níveis, na ordem de estudo, diz o que você sabe ao fim de cada nível e guarda no seu navegador a marca do que já foi estudado. O último, fora da JVM, segue a numeração própria. As páginas vieram da divisão de oito cadernos maiores, em 1º de janeiro de 2027. Quando um tema aparece em mais de um caderno, ele tem uma casa, onde recebe o tratamento completo. Nos outros fica uma seção curta, com link para a casa.</p>
   <div class="books">
     <a class="book app" href="https://flaviolovatti.github.io/arquitetura-de-aplicacao/"><span class="tag">arquitetura-de-aplicacao</span><h3>Arquitetura de aplicação</h3><span class="n">10 exemplos</span><p>Como organizar o código de uma aplicação em quatro níveis: fronteiras da aplicação, persistência sem vazar, dependências para dentro e a forma do projeto inteiro.</p></a>
     <a class="book api" href="https://flaviolovatti.github.io/apis/"><span class="tag">apis</span><h3>APIs</h3><span class="n">8 exemplos</span><p>O contrato de uma API visto de fora em três níveis: estilos de contrato (REST, gRPC, GraphQL e tempo real), evoluir sem quebrar e o gateway na frente de muitas APIs.</p></a>
@@ -161,7 +161,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <li><a href="https://flaviolovatti.github.io/mensageria-e-integracao/nivel-2/06-outbox.html"><b>06</b>Transactional Outbox</a></li>
         <li><a href="https://flaviolovatti.github.io/modelagem-de-dominio/nivel-3/09-anti-corruption-layer.html"><b>09</b>Anti-Corruption Layer</a></li>
         <li><a href="https://flaviolovatti.github.io/concorrencia-e-desempenho/nivel-1/02-producer-consumer.html"><b>02</b>Producer-Consumer</a></li>
-        <li><a href="https://flaviolovatti.github.io/resiliencia/nivel-2/06-retry-sdk"><b>06</b>Retry com backoff</a></li>
+        <li><a href="https://flaviolovatti.github.io/resiliencia/nivel-2/06-retry-sdk.html"><b>06</b>Retry com backoff</a></li>
         <li><a class="more" href="https://flaviolovatti.github.io/modelagem-de-dominio/">arquitetura, concorrência, API e integração no índice</a></li>
       </ul></div></li>
     <li class="api"><div class="step">
@@ -316,7 +316,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
     <thead><tr><th>Tema</th><th class="dp">No código</th><th class="api">No contrato</th><th class="sa">Na decisão</th><th class="sd">Em escala</th><th class="sec">Na defesa</th><th class="mj">Na JVM</th><th class="pg">Em outro runtime</th><th class="ai">Com um modelo</th><th class="pm">Num incidente</th></tr></thead>
     <tbody>
       <tr><td>Repetir sem duplicar</td>
-        <td><a href="https://flaviolovatti.github.io/resiliencia/nivel-2/06-retry-sdk">06 · Retry com backoff, jitter e idempotência</a></td>
+        <td><a href="https://flaviolovatti.github.io/resiliencia/nivel-2/06-retry-sdk.html">06 · Retry com backoff, jitter e idempotência</a></td>
         <td><span class="none">—</span></td>
         <td><a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-1/02-idempotency.html">02 · Idempotência e resultado desconhecido</a></td>
         <td><a href="https://flaviolovatti.github.io/resiliencia/nivel-2/05-retry-backoff.html">05 · Retry com backoff</a></td>
@@ -598,22 +598,6 @@ footer { color: var(--muted); font-size: 0.85rem; }
     </tbody>
   </table></div>
   <p class="hint">No celular, a tabela rola para o lado dentro do quadro.</p>
-</section>
-
-<section aria-labelledby="archived-h">
-  <span class="eyebrow">Arquivados</span>
-  <h2 id="archived-h">Os cadernos de onde as páginas vieram</h2>
-  <p class="hint">Estes oito cadernos foram divididos nos cadernos por tema e arquivados em 1º de janeiro de 2027. Continuam no ar como estavam, cada página com um aviso que leva ao lugar novo, mas as correções acontecem só nos cadernos por tema. Os exemplos deles já estão na contagem do topo, nos cadernos novos.</p>
-  <div class="books">
-    <a class="book dp" href="https://flaviolovatti.github.io/design-pattern-learning/"><span class="tag">design-pattern-learning</span><h3>Design patterns</h3><span class="n">57 exemplos</span><p>Padrões dentro de um processo, isto é, como organizar classes e objetos: GoF, padrões de aplicação do Fowler, princípios, idiomas, concorrência local, cliente de API e UI.</p></a>
-    <a class="book api" href="https://flaviolovatti.github.io/api-design-learning/"><span class="tag">api-design-learning</span><h3>Design de API</h3><span class="n">6 exemplos</span><p>O contrato de uma API visto de fora: recursos, formatos, semântica HTTP, gRPC e GraphQL, erros e evolução.</p></a>
-    <a class="book sa" href="https://flaviolovatti.github.io/software-architecture-learning/"><span class="tag">software-architecture-learning</span><h3>Arquitetura de software e qualidade</h3><span class="n">31 exemplos</span><p>Decisões e estrutura de um sistema e dos times: estilos, DDD, migração, testes, registros de decisão e conectividade bancária.</p></a>
-    <a class="book sd" href="https://flaviolovatti.github.io/system-design-learning/"><span class="tag">system-design-learning</span><h3>System design</h3><span class="n">100 exemplos</span><p>O que acontece entre várias máquinas e em escala: dados, consistência, tráfego, observabilidade e 23 estudos de caso.</p></a>
-    <a class="book sec" href="https://flaviolovatti.github.io/security-learning/"><span class="tag">security-learning</span><h3>Segurança</h3><span class="n">7 exemplos</span><p>O que pode dar errado de propósito: identidade e tokens, identidade de workload, chaves e segredos, ameaças e cadeia de suprimentos.</p></a>
-    <a class="book mj" href="https://flaviolovatti.github.io/modern-java-learning/"><span class="tag">modern-java-learning</span><h3>Java moderno</h3><span class="n">6 exemplos</span><p>O que a JVM faz por baixo do código: threads, medição, coleta de lixo, startup e acesso nativo, no JDK 25.</p></a>
-    <a class="book ai" href="https://flaviolovatti.github.io/ai-engineering-learning/"><span class="tag">ai-engineering-learning</span><h3>Com um modelo de linguagem</h3><span class="n">8 exemplos</span><p>O que muda quando uma peça do sistema é um modelo de linguagem: saída que varia, custo por token, texto que vira instrução, ferramentas e avaliação.</p></a>
-    <a class="book pm" href="https://flaviolovatti.github.io/postmortem-learning/"><span class="tag">postmortem-learning</span><h3>Num incidente</h3><span class="n">8 exemplos</span><p>Incidentes públicos lidos como post-mortem: linha do tempo, fatores contribuintes, o que a recuperação precisou e qual ação corretiva encurta cada fase.</p></a>
-  </div>
 </section>
 
 <footer>
