@@ -404,8 +404,10 @@ def check_text_references(package):
                   if re.fullmatch(r'[A-Z]{1,3} ?\d{1,3}', text_of(m.group(1)).strip())]
         if siglas:
             err(rel(page), '%d link(s) com sigla no lugar do título, ex.: "%s"' % (len(siglas), siglas[0]))
+        # o aviso de caderno arquivado aponta de propósito para a raiz dos cadernos que receberam as páginas
         roots = re.findall(r'href="https://(?:github\.com/flaviolovatti|flaviolovatti\.github\.io)/(%s)/?(?:index\.html)?"'
-                           % '|'.join(r for r in REPOS if r != SELF_REPO[package]), t)
+                           % '|'.join(r for r in REPOS if r != SELF_REPO[package]),
+                           re.sub(r'<aside class="arquivado".*?</aside>', ' ', t, flags=re.S))
         if roots:
             err(rel(page), '%d link(s) para a raiz de outro caderno, ex.: %s; aponte para a página do exemplo' % (len(roots), roots[0]))
 

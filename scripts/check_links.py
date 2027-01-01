@@ -26,8 +26,11 @@ SITE = 'https://flaviolovatti.github.io/'
 REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning', 'security-learning',
          'modern-java-learning', 'polyglot-learning', 'ai-engineering-learning', 'postmortem-learning',
          'arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio', 'evolucao-arquitetural', 'armazenamento', 'replicacao-e-particionamento', 'consenso-e-coordenacao', 'trafego-e-cache', 'padroes-gof', 'principios-e-idiomas', 'mensageria-e-integracao', 'resiliencia', 'testes', 'pagamentos-e-bancos', 'seguranca', 'engenharia-de-ia', 'observabilidade-e-incidentes', 'estudos-de-caso', 'concorrencia-e-desempenho')
-# Cadernos por tema: reúnem páginas que já estão nos cadernos acima e por isso não entram no total do cabeçalho.
+# Cadernos por tema: com o polyglot-learning, são os que entram no total do cabeçalho.
 THEMED = ('arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio', 'evolucao-arquitetural', 'armazenamento', 'replicacao-e-particionamento', 'consenso-e-coordenacao', 'trafego-e-cache', 'padroes-gof', 'principios-e-idiomas', 'mensageria-e-integracao', 'resiliencia', 'testes', 'pagamentos-e-bancos', 'seguranca', 'engenharia-de-ia', 'observabilidade-e-incidentes', 'estudos-de-caso', 'concorrencia-e-desempenho')
+# Cadernos originais, arquivados em 1º/jan/2027: as páginas deles estão nos cadernos por tema, então também ficam fora do total.
+ARCHIVED = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning',
+            'security-learning', 'modern-java-learning', 'ai-engineering-learning', 'postmortem-learning')
 ENTRY = re.compile(r'new Example\(\s*"([^"]+)",\s*"([^"]+)",\s*"((?:[^"\\]|\\.)*)",\s*"([^"]+)"')
 
 
@@ -96,7 +99,7 @@ def check_titles_and_counts():
             bad.append((repo, 'cartão diz %s exemplos, o caderno tem %d' % (n, len(examples[repo]))))
     total = re.search(r'cadernos · (\d+) exemplos', t)
     if total and all(v is not None for v in examples.values()):
-        real = sum(len(v) for repo, v in examples.items() if repo not in THEMED)
+        real = sum(len(v) for repo, v in examples.items() if repo not in ARCHIVED)
         if int(total.group(1)) != real:
             bad.append(('cabeçalho', 'diz %s exemplos, os cadernos somam %d' % (total.group(1), real)))
     return bad
