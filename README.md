@@ -26,6 +26,10 @@ Página de entrada dos vinte e um cadernos de estudo, vinte em Java e um em outr
 | [concorrencia-e-desempenho](https://github.com/flaviolovatti/concorrencia-e-desempenho) | Fazer várias coisas ao mesmo tempo e medir antes de otimizar, em três níveis: fundamentos da concorrência, concorrência no Java moderno e desempenho | 10 |
 | [polyglot-learning](https://github.com/flaviolovatti/polyglot-learning) | O que muda quando o runtime ou o sistema de tipos é outro, em Go, Rust, Kotlin, TypeScript e Python, sempre em contraste com a JVM | 5 |
 
+## Endereços antigos
+
+Os oito cadernos originais foram divididos nos cadernos por tema em 1º de janeiro de 2027. Quando o repositório de um deles é deletado, o GitHub Pages passa a servir `flaviolovatti.github.io/<caderno>/...` a partir deste repositório. Por isso cada pasta com o nome de um caderno deletado (hoje, `postmortem-learning/`) tem uma página por endereço antigo, que leva à mesma página no caderno por tema, e um `index.html` que leva ao caderno que recebeu as páginas. O histórico git completo dos oito está na release [Histórico dos cadernos originais](https://github.com/flaviolovatti/flaviolovatti.github.io/releases/tag/historico-cadernos-originais).
+
 ## Conferindo os links
 
 ```bash
