@@ -253,6 +253,9 @@ PAGES = 'https://flaviolovatti.github.io/'
 REPOS = ('polyglot-learning', 'arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio',
          'evolucao-arquitetural', 'armazenamento', 'replicacao-e-particionamento', 'consenso-e-coordenacao', 'trafego-e-cache', 'padroes-gof', 'principios-e-idiomas', 'mensageria-e-integracao', 'resiliencia', 'testes', 'pagamentos-e-bancos', 'seguranca', 'engenharia-de-ia', 'observabilidade-e-incidentes', 'estudos-de-caso', 'concorrencia-e-desempenho')
 TRAIL = 'flaviolovatti.github.io'
+# Projetos práticos: repositórios com docs/ que aplicam os padrões de um caderno, fora da numeração dos cadernos.
+# Um link para eles só precisa chegar a uma página que existe.
+PRACTICE = ('arquitetura-de-aplicacao-exemplos',)
 
 
 def sibling_bases():
@@ -275,6 +278,13 @@ def check_sibling_links():
     for page in sorted(pages):
         for m in re.finditer(r'href="%s([\w-]+)/([^"#?]*)' % re.escape(PAGES), read(page)):
             repo, path = m.group(1), m.group(2) or 'index.html'
+            if repo in PRACTICE:
+                root = find_sibling(repo)
+                if not root:
+                    warn('--siblings', '%s não encontrado ao lado deste repositório; links para ele não conferidos' % repo)
+                elif not os.path.isfile(os.path.join(root, 'docs', path)):
+                    err(rel(page), 'link quebrado para %s: %s' % (repo, path))
+                continue
             if repo not in REPOS:
                 err(rel(page), 'link para um caderno desconhecido: ' + repo)
                 continue

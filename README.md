@@ -26,6 +26,14 @@ Página de entrada dos vinte e um cadernos de estudo, vinte em Java e um em outr
 | [concorrencia-e-desempenho](https://github.com/flaviolovatti/concorrencia-e-desempenho) | Fazer várias coisas ao mesmo tempo e medir antes de otimizar, em três níveis: fundamentos da concorrência, concorrência no Java moderno e desempenho | 10 |
 | [polyglot-learning](https://github.com/flaviolovatti/polyglot-learning) | O que muda quando o runtime ou o sistema de tipos é outro, em Go, Rust, Kotlin, TypeScript e Python, sempre em contraste com a JVM | 5 |
 
+### Na prática
+
+Fora da numeração e das contagens dos cadernos, aplicações pequenas, mas completas, que juntam os padrões de um caderno sob falha real. Os checadores só conferem que os links para elas chegam a uma página que existe (`PRACTICE`, no `check_docs.py` e no `check_links.py`).
+
+| Repositório | O que trata | Continua |
+|---|---|---|
+| [arquitetura-de-aplicacao-exemplos](https://github.com/flaviolovatti/arquitetura-de-aplicacao-exemplos) | Uma plataforma de pagamentos com três bancos simulados: conector e webhooks em Go, Risk Engine, API de pagamentos e saga em Java 25, ledger e reconciliação em Rust | arquitetura-de-aplicacao |
+
 ## Endereços antigos
 
 Os oito cadernos originais foram divididos nos cadernos por tema em 1º de janeiro de 2027. Sem o repositório de um deles, o GitHub Pages passa a servir `flaviolovatti.github.io/<caderno>/...` a partir deste repositório. Os oito foram deletados, e por isso cada um tem aqui uma pasta com o próprio nome e uma página por endereço antigo, que leva à mesma página no caderno por tema. O `index.html` da pasta leva ao caderno que recebeu as páginas ou, quando elas se espalharam por vários temas, à trilha. O histórico git completo dos oito está na release [Histórico dos cadernos originais](https://github.com/flaviolovatti/flaviolovatti.github.io/releases/tag/historico-cadernos-originais).

@@ -27,6 +27,8 @@ REPOS = ('polyglot-learning',
          'arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio', 'evolucao-arquitetural', 'armazenamento', 'replicacao-e-particionamento', 'consenso-e-coordenacao', 'trafego-e-cache', 'padroes-gof', 'principios-e-idiomas', 'mensageria-e-integracao', 'resiliencia', 'testes', 'pagamentos-e-bancos', 'seguranca', 'engenharia-de-ia', 'observabilidade-e-incidentes', 'estudos-de-caso', 'concorrencia-e-desempenho')
 # Cadernos por tema (o registrar.py do _reorganizacao acrescenta cada novo aqui).
 THEMED = ('arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio', 'evolucao-arquitetural', 'armazenamento', 'replicacao-e-particionamento', 'consenso-e-coordenacao', 'trafego-e-cache', 'padroes-gof', 'principios-e-idiomas', 'mensageria-e-integracao', 'resiliencia', 'testes', 'pagamentos-e-bancos', 'seguranca', 'engenharia-de-ia', 'observabilidade-e-incidentes', 'estudos-de-caso', 'concorrencia-e-desempenho')
+# Projetos práticos: têm docs/, mas ficam fora da numeração e das contagens dos cadernos.
+PRACTICE = ('arquitetura-de-aplicacao-exemplos',)
 ENTRY = re.compile(r'new Example\(\s*"([^"]+)",\s*"([^"]+)",\s*"((?:[^"\\]|\\.)*)",\s*"([^"]+)"')
 
 
@@ -112,7 +114,7 @@ def sibling(repo):
 
 def check_local(url):
     m = re.match(re.escape(SITE) + r'([\w-]+)/(.*)$', url)
-    if not m or m.group(1) not in REPOS:
+    if not m or m.group(1) not in REPOS + PRACTICE:
         return 'fora dos cadernos'
     root = sibling(m.group(1))
     if not root:
