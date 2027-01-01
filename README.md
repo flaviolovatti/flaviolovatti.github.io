@@ -1,6 +1,6 @@
 # Trilha dos cadernos
 
-Página de entrada dos catorze cadernos de estudo, treze em Java e um em outras linguagens, publicada em https://flaviolovatti.github.io/.
+Página de entrada dos vinte e nove cadernos de estudo, vinte e oito em Java e um em outras linguagens, publicada em https://flaviolovatti.github.io/.
 
 | Caderno | O que trata | Exemplos |
 |---|---|---|
@@ -25,6 +25,21 @@ Os cadernos grandes estão sendo divididos em cadernos menores, um por tema, com
 | [processamento-de-dados](https://github.com/flaviolovatti/processamento-de-dados) | O que acontece com os dados depois que a aplicação grava, em três níveis: processamento em lote, dados para análise e dados em movimento | 6 |
 | [modelagem-de-dominio](https://github.com/flaviolovatti/modelagem-de-dominio) | Como o código passa a falar a língua do negócio, em três níveis: dentro do agregado, em volta do agregado e entre contextos | 9 |
 | [evolucao-arquitetural](https://github.com/flaviolovatti/evolucao-arquitetural) | Como uma arquitetura muda sem se perder, em três níveis: decidir e documentar, proteger a arquitetura e trocar sem parar | 9 |
+| [armazenamento](https://github.com/flaviolovatti/armazenamento) | Como o dado fica guardado, em quatro níveis: o motor de armazenamento, transações e consultas, estruturas probabilísticas e guardar em escala sem perder nada | 12 |
+| [replicacao-e-particionamento](https://github.com/flaviolovatti/replicacao-e-particionamento) | O mesmo dado em muitas máquinas, em três níveis: dividir as chaves, copiar cada pedaço e manter as cópias iguais | 10 |
+| [consenso-e-coordenacao](https://github.com/flaviolovatti/consenso-e-coordenacao) | Máquinas que concordam apesar de falhas, em três níveis: tempo e consistência, consenso e coordenação na prática | 9 |
+| [trafego-e-cache](https://github.com/flaviolovatti/trafego-e-cache) | O caminho da requisição até o dado, em três níveis: encaminhar, cachear e cache em escala | 8 |
+| [padroes-gof](https://github.com/flaviolovatti/padroes-gof) | Os 23 padrões do GoF e dois da interface, em cinco níveis: criar, compor, decidir, conversar e percorrer, e a tela | 25 |
+| [principios-e-idiomas](https://github.com/flaviolovatti/principios-e-idiomas) | O que vem antes dos padrões, em dois níveis: os princípios SOLID e os idiomas do Java moderno | 10 |
+| [mensageria-e-integracao](https://github.com/flaviolovatti/mensageria-e-integracao) | Serviços que conversam por mensagens, em quatro níveis: filas e logs, entregar sem perder nem repetir, integração por mensagens e processos entre serviços | 16 |
+| [resiliencia](https://github.com/flaviolovatti/resiliencia) | Um serviço que aguenta o dia ruim, em três níveis: limitar a entrada, falhar bem e viver sob carga | 11 |
+| [testes](https://github.com/flaviolovatti/testes) | O que um teste prova e o que deixa passar, em três níveis: a unidade, código legado e entradas inesperadas, e entre sistemas e sob carga | 10 |
+| [pagamentos-e-bancos](https://github.com/flaviolovatti/pagamentos-e-bancos) | Dinheiro entre sistemas que não combinam entre si, em três níveis: uma transação com o banco, fechar as contas e pagamentos em escala | 9 |
+| [seguranca](https://github.com/flaviolovatti/seguranca) | Quem é, o que pode e de onde veio, em três níveis: identidade do usuário, identidade e permissão entre serviços, e proteger o sistema | 9 |
+| [engenharia-de-ia](https://github.com/flaviolovatti/engenharia-de-ia) | O que muda quando uma peça do sistema é um modelo de linguagem, em três níveis: chamar e medir, agentes e ferramentas, e produção | 10 |
+| [observabilidade-e-incidentes](https://github.com/flaviolovatti/observabilidade-e-incidentes) | Ver o sistema e aprender com o dia em que ele caiu, em três níveis: os sinais, incidentes de mudança e incidentes de ferramenta e automação | 12 |
+| [estudos-de-caso](https://github.com/flaviolovatti/estudos-de-caso) | Sistemas inteiros, como numa entrevista de system design, em quatro níveis: clássicos, tempo real, dados em volume e infraestrutura | 20 |
+| [concorrencia-e-desempenho](https://github.com/flaviolovatti/concorrencia-e-desempenho) | Fazer várias coisas ao mesmo tempo e medir antes de otimizar, em três níveis: fundamentos da concorrência, concorrência no Java moderno e desempenho | 10 |
 
 O `index.html` é curado à mão: a trilha em cinco altitudes, as sete trilhas paralelas (testes, conectividade bancária, segurança, JVM, fora da JVM, com um modelo e num incidente) e os temas que têm página em mais de um caderno. A lista completa de cada caderno fica no índice dele, e cada lista de atalhos que não traz tudo termina num link "… no índice".
 
@@ -43,7 +58,7 @@ O CI roda o modo pela rede a cada push e toda segunda-feira, porque um caderno p
 
 ## Scripts compartilhados
 
-Os treze cadernos em Java usam o mesmo `scripts/check_docs.py` (a configuração de cada caderno fica dentro dele, escolhida pelo pacote do `Launcher`) e o mesmo `scripts/run_all.sh`. A fonte é `shared/`, aqui. Cada caderno guarda a própria cópia, para que clonar e rodar continue funcionando sem rede e sem este repositório.
+Os vinte e oito cadernos em Java usam o mesmo `scripts/check_docs.py` (a configuração de cada caderno fica dentro dele, escolhida pelo pacote do `Launcher`) e o mesmo `scripts/run_all.sh`. A fonte é `shared/`, aqui. Cada caderno guarda a própria cópia, para que clonar e rodar continue funcionando sem rede e sem este repositório.
 
 ```bash
 python3 scripts/sync_shared.py            # compara shared/ com os cadernos clonados ao lado

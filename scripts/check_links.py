@@ -25,9 +25,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://flaviolovatti.github.io/'
 REPOS = ('design-pattern-learning', 'software-architecture-learning', 'system-design-learning', 'api-design-learning', 'security-learning',
          'modern-java-learning', 'polyglot-learning', 'ai-engineering-learning', 'postmortem-learning',
-         'arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio', 'evolucao-arquitetural')
+         'arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio', 'evolucao-arquitetural', 'armazenamento', 'replicacao-e-particionamento', 'consenso-e-coordenacao', 'trafego-e-cache', 'padroes-gof', 'principios-e-idiomas', 'mensageria-e-integracao', 'resiliencia', 'testes', 'pagamentos-e-bancos', 'seguranca', 'engenharia-de-ia', 'observabilidade-e-incidentes', 'estudos-de-caso', 'concorrencia-e-desempenho')
 # Cadernos por tema: reúnem páginas que já estão nos cadernos acima e por isso não entram no total do cabeçalho.
-THEMED = ('arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio', 'evolucao-arquitetural')
+THEMED = ('arquitetura-de-aplicacao', 'apis', 'processamento-de-dados', 'modelagem-de-dominio', 'evolucao-arquitetural', 'armazenamento', 'replicacao-e-particionamento', 'consenso-e-coordenacao', 'trafego-e-cache', 'padroes-gof', 'principios-e-idiomas', 'mensageria-e-integracao', 'resiliencia', 'testes', 'pagamentos-e-bancos', 'seguranca', 'engenharia-de-ia', 'observabilidade-e-incidentes', 'estudos-de-caso', 'concorrencia-e-desempenho')
 ENTRY = re.compile(r'new Example\(\s*"([^"]+)",\s*"([^"]+)",\s*"((?:[^"\\]|\\.)*)",\s*"([^"]+)"')
 
 
